@@ -25,6 +25,15 @@ app.set('trust proxy', 1);
 app.use(cors());
 app.use(express.json({ limit: '64kb' }));
 
+/* Site arama motorlarına kapalı. Header, HTML meta'dan ayrı bir katman: statik
+   dosyalara (llms.txt, sitemap.xml, resimler), /api'ye ve JS'siz yasal
+   sayfalara da ulaşır. robots.txt bilerek Disallow demiyor; crawler sayfaya
+   giremezse noindex'i göremez ve adres indekste kalabilir. */
+app.use((req, res, next) => {
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    next();
+});
+
 /* Public front-end configuration.
    The Turnstile site key is not a secret, it ships in the page either way.
    Serving it from here rather than baking it into the bundle means rotating

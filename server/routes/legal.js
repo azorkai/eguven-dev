@@ -108,7 +108,7 @@ function page({ title, description, path, body }) {
 <title>${esc(title)} · ${esc(APP.name)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(url)}">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(title)} · ${esc(APP.name)}">
 <meta property="og:description" content="${esc(description)}">

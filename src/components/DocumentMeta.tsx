@@ -17,11 +17,10 @@ import { isKnownPath } from '../routes';
  *  for machine readers, so its head stays English and the document is marked
  *  lang="en" while it is on screen, whatever the interface language is.
  *
- *  An address the site does not print gets the 404 head and a noindex robots
- *  tag, so a crawler that followed a dead link does not file the archive desk
- *  page as if it were a page of the site. The tag is removed again on the way
- *  back out, because this is one long lived document, not a fresh one per
- *  navigation.
+ *  The whole site is closed to search engines, so every route carries a noindex
+ *  robots tag (index.html ships it, the server adds the same as a header). It
+ *  is re-asserted here because this is one long lived document, and the tag
+ *  must survive every navigation.
  * ------------------------------------------------------------------------- */
 
 const MACHINE_EDITION = {
@@ -78,7 +77,7 @@ const DocumentMeta: React.FC = () => {
         const meta = document.querySelector('meta[name="description"]');
         if (meta) meta.setAttribute('content', head.desc);
 
-        setRobots(known ? null : 'noindex, follow');
+        setRobots('noindex, nofollow');
     }, [pathname, lang, t]);
 
     return null;

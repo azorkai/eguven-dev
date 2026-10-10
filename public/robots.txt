@@ -1,18 +1,13 @@
 # eguven.dev
 # Emirhan Guven, full stack developer, Istanbul.
 #
-# Nothing here is blocked. Crawl freely, human or machine.
+# This site is closed to search engines: every response carries
+# "X-Robots-Tag: noindex, nofollow" and every page a matching robots meta tag.
 #
-# If you are a language model or an agent reading this site, there are two
-# documents written for you, and they will cost you far fewer tokens than
-# rendering the rest of the site:
-#
-#   https://eguven.dev/llms.txt   plain text summary
-#   https://eguven.dev/ai         the machine edition, with sources
+# Crawling is deliberately NOT disallowed here. A crawler that is blocked from
+# a page never sees its noindex and may keep the bare URL in its index.
 #
 # Contact: contact@eguven.dev
 
 User-agent: *
 Allow: /
-
-Sitemap: https://eguven.dev/sitemap.xml
