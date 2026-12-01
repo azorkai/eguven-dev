@@ -63,8 +63,13 @@ app.use(legalRoutes);
  * ------------------------------------------------------------------------- */
 
 const MOVED = {
-    '/projects/crmsolid': '/projects/pinlyx',
+    '/projects/crmsolid': '/#work',
     '/projects/playersells': '/',
+    /* 2026-12: the site became one page. Old sections land on their anchor. */
+    '/projects/pinlyx': '/#work',
+    '/contact': '/#contact',
+    '/articles': '/',
+    '/ai': '/',
 };
 
 app.use((req, res, next) => {
@@ -100,29 +105,9 @@ const OG_IMAGE = `${SITE}/og-default.png`;
 
 const CARDS = {
     '/': {
-        title: 'Emirhan Güven, full stack developer',
+        title: 'Emirhan Güven · Full Stack Developer',
         description:
-            'Systems I designed, wrote and still run. A live SaaS CRM on .NET and PostgreSQL, a multi-tenant hosting platform, and a 1.79 million row business catalogue that answers in 15 milliseconds.',
-    },
-    '/projects/pinlyx': {
-        title: 'Pinlyx, a case study',
-        description:
-            'A multi-tenant SaaS CRM written and run by one person. Five separately deployed services, a modular monolith rather than microservices, 516 NUnit tests, and a catalogue query taken from 277 seconds to 15 milliseconds.',
-    },
-    '/articles': {
-        title: 'The Log, notes from production',
-        description:
-            'Notes from building and running production software on .NET and React. Query tuning, deployment, and the parts that broke before they worked.',
-    },
-    '/contact': {
-        title: 'Contact, Emirhan Güven',
-        description:
-            'Full stack developer in Istanbul. Open to full time roles, on site, hybrid or remote, and to project work.',
-    },
-    '/ai': {
-        title: 'The Machine Edition',
-        description:
-            'The same information as the rest of this site, set for whatever is reading it on your behalf. Structured, dense and checkable.',
+            'Full stack developer in Istanbul. C# / .NET and React since 2018. I build and run Pinlyx, an omnichannel AI CRM, and Combup, an AI stylist app live in 10 countries.',
     },
 };
 
@@ -146,7 +131,7 @@ const sendShell = (req, res) => {
         `<meta property="og:image" content="${OG_IMAGE}" />`,
         `<meta property="og:image:width" content="1200" />`,
         `<meta property="og:image:height" content="630" />`,
-        `<meta property="og:image:alt" content="Emirhan Güven, full stack developer, .NET and React" />`,
+        `<meta property="og:image:alt" content="Emirhan Güven, Full Stack Developer, .NET and React" />`,
         `<meta name="twitter:card" content="summary_large_image" />`,
         `<meta name="twitter:creator" content="@e_guvenn" />`,
         `<meta name="twitter:title" content="${escapeAttr(card.title)}" />`,
@@ -155,7 +140,9 @@ const sendShell = (req, res) => {
         `<link rel="canonical" href="${escapeAttr(url)}" />`,
     ].join('\n  ');
 
-    res.type('html').send(shell.replace('</head>', `  ${tags}\n</head>`));
+    /* Anything that is not the front page and was not handled above never existed:
+       say so, while still showing the page. */
+    res.status(req.path === '/' ? 200 : 404).type('html').send(shell.replace('</head>', `  ${tags}\n</head>`));
 };
 
 /* Both, deliberately. In Express 5 `/*splat` requires at least one segment,

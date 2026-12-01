@@ -1,1085 +1,213 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------------- */
-/*  NEWSPRINT THEME - "The Daily Log"                                        */
-/*                                                                           */
-/*  Single source of truth for colour, type and rules. Light (paper) is the   */
-/*  default; `.dark` on <html> flips to the night edition. Everything is a    */
-/*  CSS custom property so the whole press run re-tints from this one file.   */
-/*                                                                           */
-/*  The casual feel comes from restraint, not decoration: one very light      */
-/*  grain, one accent used two or three times a page, honest hairline rules,  */
-/*  a big type-scale jump, and generous whitespace. Nothing is tilted.        */
-/* ------------------------------------------------------------------------- */
-
-/* Class based dark mode (Tailwind v4 defaults to prefers-color-scheme). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  /* --- Paper (surfaces) ------------------------------------------------- */
-  --color-paper: #f6f2e9;
-  /* base newsprint stock            */
-  --color-paper-raised: #faf7f0;
-  /* fresh sheet / cards             */
-  --color-paper-sunk: #ede6d8;
-  /* recessed panels, table heads    */
-  --color-paper-edge: #e3dac7;
-  /* chips, wells, hover fills       */
-
-  /* --- Ink (text) ------------------------------------------------------- */
-  --color-ink: #1c1a16;
-  /* headline ink, never pure black  */
-  --color-ink-body: #2e2a24;
-  /* running text                    */
-  --color-ink-muted: #6b6358;
-  /* secondary / captions  5.3:1     */
-  --color-ink-faint: #736a5c;
-  /* meta labels           4.8:1     */
-
-  /* --- Rules (hairlines) ------------------------------------------------ */
-  --color-rule: #d5c9b3;
-  --color-rule-strong: #b4a68b;
-  --color-rule-ink: #3f382c;
-
-  /* --- Accent: used sparingly, two or three hits per page ---------------- */
-  --color-accent: #c1392b;
-  /* press red     4.84:1 on paper   */
-  --color-accent-deep: #a12c20;
-  --color-accent-soft: #d94f3d;
-  --color-marker: #f5e663;
-  /* highlighter   13.6:1 with ink   */
-  --color-stamp: #c1392b;
-  --color-stamp-ink: #faf7f0;
-  /* reversed-out kicker    5.05:1   */
-
-  /* --- Legacy tokens kept so existing utilities stay valid --------------- */
-  --color-primary: #1c1a16;
-  --color-background-light: #f6f2e9;
-  --color-background-dark: #16140f;
-  --color-surface-dark: #1e1b15;
-  --color-text-muted: #6b6358;
-
-  /* --- Retinted neutrals -------------------------------------------------
-     Warm newsprint greys replace Tailwind's cool ramp, so any stray
-     `text-gray-500` / `border-gray-300` still reads as ink on paper. */
-  --color-white: #fbf8f1;
-  --color-black: #17150f;
-
-  --color-gray-50: #faf7f0;
-  --color-gray-100: #f2ece0;
-  --color-gray-200: #e6ddcc;
-  --color-gray-300: #d5c9b3;
-  --color-gray-400: #736a5c;
-  --color-gray-500: #6b6358;
-  --color-gray-600: #5a5246;
-  --color-gray-700: #453f35;
-  --color-gray-800: #2e2a23;
-  --color-gray-900: #1f1c17;
-  --color-gray-950: #141209;
-
-  --color-zinc-100: #f2ece0;
-  --color-zinc-200: #e6ddcc;
-  --color-zinc-800: #2e2a23;
-  --color-zinc-900: #1f1c17;
-
-  /* Terminal / game accents, warmed to sit on the same press. */
-  --color-green-400: #7fa36a;
-  --color-green-500: #5f8a4a;
-  --color-green-600: #4d7239;
-  --color-red-500: #c1392b;
-  --color-yellow-500: #b98a26;
-  --color-blue-400: #4a7a94;
-  --color-blue-500: #3d6a82;
-  --color-orange-500: #b06a34;
-
-  /* --- Type: ONE family, worked hard -------------------------------------
-     Newsreader is a variable serif (opsz 6-72, wght 300-800, italics). It
-     carries masthead, headline, body and label on its own - labels are set
-     small, uppercase, heavy and widely tracked, the way a newspaper sets
-     them, rather than borrowed from a UI sans. All four aliases point at the
-     same stack so any existing `font-sans` / `font-display` class still
-     resolves to the family. Georgia is the metric-compatible fallback. */
-  --font-display: "Newsreader", Georgia, "Times New Roman", ui-serif, serif;
-  --font-headline: "Newsreader", Georgia, "Times New Roman", ui-serif, serif;
-  --font-serif: "Newsreader", Georgia, "Times New Roman", ui-serif, serif;
-  --font-sans: "Newsreader", Georgia, "Times New Roman", ui-serif, serif;
-  /* Monospace is reserved for the terminal and the games - actual code. */
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-
-  --letter-spacing-widest: 0.25em;
-
-  /* --- Geometry ----------------------------------------------------------
-     Large surfaces and panels stay square, the way a printed page is
-     trimmed. Small interactive things get 2-3px so the page does not read
-     as a brutalist template. */
-  --radius-default: 2px;
-  --radius-xs: 1px;
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 3px;
-  --radius-xl: 4px;
-  --radius-2xl: 4px;
-  --radius-3xl: 6px;
-
-  /* --- Shadows -----------------------------------------------------------
-     A newspaper box has no shadow - ink sits on paper, cards do not float.
-     Separation is done with rules and whitespace. What is left here is a
-     soft, low-opacity lift for the two things that genuinely sit above the
-     page: the terminal overlay and the mobile menu. No hard offsets. */
-  --shadow-sm: 0 1px 2px rgb(28 26 22 / 0.05);
-  --shadow-md: 0 1px 3px rgb(28 26 22 / 0.06);
-  --shadow-lg: 0 2px 10px rgb(28 26 22 / 0.07);
-  --shadow-xl: 0 6px 24px rgb(28 26 22 / 0.10);
-  --shadow-2xl: 0 10px 34px rgb(28 26 22 / 0.12);
-}
-
-/* ------------------------------------------------------------------------- */
-/*  Paper grain - ONE layer, inline SVG feTurbulence, no external assets.     */
-/*                                                                           */
-/*  High baseFrequency keeps the grain micro (1-2px specks, not clouds);      */
-/*  the tile size is pinned in px so it does not smear on HiDPI screens; and  */
-/*  it scrolls with the page, so it reads as paper rather than as a film      */
-/*  stretched over the glass.                                                 */
-/*                                                                           */
-/*  feComponentTransfer centres the speckle band on the stock's own channels  */
-/*  so the grain runs BOTH lighter and darker than the paper. That is what    */
-/*  makes the tooth legible without dragging the sheet grey - measured on     */
-/*  canvas at mean 241 (unmuddied) with a luminance sd of ~4.7/255.           */
-/* ------------------------------------------------------------------------- */
-
+/* Two themes, one accent. Every colour on the page is one of these. */
 :root {
-  /* Form controls, scrollbars and the canvas the browser paints behind the
-     page. Declared rather than left to the meta tag, so the reader's own
-     choice - not their OS - decides what a <select> looks like. */
-  color-scheme: light;
-
-  --paper-noise:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.6' intercept='0.6647'/%3E%3CfeFuncG type='linear' slope='0.6' intercept='0.649'/%3E%3CfeFuncB type='linear' slope='0.6' intercept='0.6137'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)' opacity='0.4'/%3E%3C/svg%3E");
-
-  /* Bridge to the old variables so nothing that references them breaks. */
-  --background: var(--color-paper);
-  --foreground: var(--color-ink);
+    --bg: #fbfbfa;
+    --fg: #18181b;
+    --muted: #5d5d66;
+    --faint: #8e8e96;
+    --line: #e7e6e3;
+    --raise: #f3f3f1;
+    --accent: #d4502a;
+    color-scheme: light;
 }
 
 .dark {
-  color-scheme: dark;
-
-  /* ---- Night edition: dark stock, paper-white ink ---------------------- */
-  --color-paper: #16140f;
-  --color-paper-raised: #1e1b15;
-  --color-paper-sunk: #100e0a;
-  --color-paper-edge: #262117;
-
-  --color-ink: #f0e9da;
-  --color-ink-body: #ded5c3;
-  --color-ink-muted: #a89c88;
-  --color-ink-faint: #968a76;
-
-  --color-rule: #3a342a;
-  /* Lifted from #554c3d, which sat at 2.18:1 on night stock. This is the
-     line under a form field, so it is a control boundary and owes 3:1
-     under WCAG 1.4.11, not the 1.5:1 a decorative rule would get away
-     with. #706456 measures 3.20:1 and keeps the same warm grey. */
-  --color-rule-strong: #706456;
-  --color-rule-ink: #cdc2ac;
-
-  --color-accent: #e05a46;
-  /* 5.10:1 on night stock           */
-  --color-accent-deep: #a12c20;
-  --color-accent-soft: #e8705e;
-  --color-marker: #4a3f22;
-  /* highlighter    8.58:1 with ink  */
-  --color-stamp: #a12c20;
-  --color-stamp-ink: #f0e9da;
-  /* reversed-out kicker    6.00:1   */
-
-  --color-primary: #f0e9da;
-  --color-background-light: #16140f;
-  --color-text-muted: #a89c88;
-
-  /* Shift the neutral ramp so `dark:text-gray-400` stays legible. */
-  --color-gray-50: #f4eee2;
-  --color-gray-100: #ece4d6;
-  --color-gray-200: #ded4c0;
-  --color-gray-300: #c8bda9;
-  --color-gray-400: #a89c88;
-  --color-gray-500: #968a76;
-  --color-gray-600: #8b7f6c;
-  --color-gray-700: #4a4438;
-  --color-gray-800: #332e26;
-  --color-gray-900: #24211b;
-  --color-gray-950: #16140f;
-
-  --color-zinc-100: #ece4d6;
-  --color-zinc-200: #332e26;
-  --color-zinc-800: #24211b;
-  --color-zinc-900: #100e0a;
-
-  --color-red-500: #e05a46;
-
-  /* On dark stock the band only runs lighter than the paper - fibres catching
-     the light. Measured mean 24.7 with a luminance sd of ~3/255. */
-  --paper-noise:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.22' intercept='0'/%3E%3CfeFuncG type='linear' slope='0.22' intercept='0'/%3E%3CfeFuncB type='linear' slope='0.22' intercept='0'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)' opacity='0.6'/%3E%3C/svg%3E");
-
-  --background: var(--color-paper);
-  --foreground: var(--color-ink);
+    --bg: #0b0b0c;
+    --fg: #ededee;
+    --muted: #9a9aa2;
+    --faint: #66666e;
+    --line: #222226;
+    --raise: #141416;
+    --accent: #ff7b54;
+    color-scheme: dark;
 }
 
-/* ------------------------------------------------------------------------- */
-/*  PICTURES IN THE LATE EDITION                                             */
-/*                                                                           */
-/*  The screenshots are photographs of light interfaces, and a photograph is  */
-/*  the one thing on the page that does not re-ink with the stock. Dropped    */
-/*  straight onto night paper they are four white rectangles that pull the    */
-/*  eye off the copy, the way an over-inked halftone does.                    */
-/*                                                                           */
-/*  So they are printed a shade lighter - opacity only. No filter, no         */
-/*  hue-rotate, no grey wash: the picture is evidence, and shifting its       */
-/*  colours would be editing it. Hover, and it comes up to full plate.        */
-/* ------------------------------------------------------------------------- */
-
-.dark figure img {
-  opacity: 0.86;
-  transition: opacity 0.25s ease;
+@theme inline {
+    --color-bg: var(--bg);
+    --color-fg: var(--fg);
+    --color-muted: var(--muted);
+    --color-faint: var(--faint);
+    --color-line: var(--line);
+    --color-raise: var(--raise);
+    --color-accent: var(--accent);
+    --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-.dark figure:hover img,
-.dark figure img:focus-visible {
-  opacity: 1;
-}
-
-/* ------------------------------------------------------------------------- */
-/*  Base                                                                     */
-/* ------------------------------------------------------------------------- */
-
-@layer base {
-
-  html {
+html {
     scroll-behavior: smooth;
-    background-color: var(--color-paper);
+    background: var(--bg);
     -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    background-color: var(--color-paper);
-    background-image: var(--paper-noise);
-    background-repeat: repeat;
-    /* Pinned to the tile's own pixel size so the grain stays micro on HiDPI. */
-    background-size: 260px 260px;
-    color: var(--color-ink-body);
-    font-family: var(--font-serif);
-    font-size: 1rem;
-    line-height: 1.65;
-    /* Real optical sizing: sturdier letterforms at caption size, higher
-       contrast as the type grows. Free quality from the variable font. */
-    font-optical-sizing: auto;
-    font-synthesis-weight: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    /* `clip`, not `hidden`: `overflow-x: hidden` turns the body into a scroll
-       container, which silently kills every `position: sticky` on the page.
-       `clip` trims the same overflow without creating one. */
-    overflow-x: clip;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  ::selection {
-    background-color: var(--color-marker);
-    color: var(--color-ink);
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    color: var(--color-ink);
-    font-family: var(--font-headline);
-  }
-
-  p {
-    color: var(--color-ink-body);
-  }
-
-  input,
-  textarea,
-  button,
-  select {
-    font-family: inherit;
-  }
-
-  ::placeholder {
-    color: var(--color-ink-faint);
-    opacity: 1;
-  }
-
-  /* Small interactive controls get a barely-there softening. Not perceived
-     consciously; it is what stops the page reading as a brutalist grid. */
-  button,
-  input,
-  textarea,
-  select {
-    border-radius: 3px;
-  }
-
-  * {
-    scrollbar-color: var(--color-rule-strong) var(--color-paper-sunk);
-  }
-
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: var(--color-paper-sunk);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-rule-strong);
-    border: 2px solid var(--color-paper-sunk);
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-ink-muted);
-  }
-
-  :where(a, button, input, textarea):focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
 }
 
-/* ------------------------------------------------------------------------- */
-/*  Newspaper furniture                                                      */
-/* ------------------------------------------------------------------------- */
+body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+}
 
-@layer components {
+::selection {
+    background: color-mix(in srgb, var(--accent) 28%, transparent);
+    color: var(--fg);
+}
 
-  /* The masthead headline. The scale jump against 1rem body copy is what
-     carries the editorial energy - no effects required. */
-  .masthead {
-    font-family: var(--font-headline);
-    font-weight: 800;
-    font-size: clamp(3.5rem, 9vw, 6rem);
-    /* Display optical size: thinner hairlines, sharper serifs at scale. */
-    font-variation-settings: "opsz" 72;
-    line-height: 0.94;
-    letter-spacing: -0.025em;
-    color: var(--color-ink);
-  }
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
 
-  /* Standfirst / lead paragraph under a masthead. */
-  .standfirst {
-    font-size: 1.125rem;
-    line-height: 1.6;
-    color: var(--color-ink-body);
-  }
+.mono { font-family: var(--font-mono); }
 
-  /* 65-75 characters is the comfortable reading measure. */
-  .measure {
-    max-width: 34em;
-  }
-
-  /* Section stamp. Reserved for the top of a page - one per view.
-     Set in the same serif, just small / uppercase / heavy / tracked, which
-     is how a newspaper sets a standing head. */
-  .kicker {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: 0.16em;
+.label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--color-stamp-ink);
-    background-color: var(--color-stamp);
-    padding: 0.32em 0.7em 0.28em;
-    border-radius: 2px;
-  }
+    color: var(--faint);
+}
 
-  /* Quiet label for every other section head. */
-  .label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--color-ink);
-  }
+/* ---- buttons and links ---- */
 
-  /* Tiny caption / folio text. */
-  .folio {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--color-ink-faint);
-  }
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    transition: border-color 160ms, background-color 160ms, color 160ms;
+}
+.btn:hover { border-color: color-mix(in srgb, var(--fg) 30%, var(--line)); background: var(--raise); }
 
-  /* Rules. */
-  .rule-hair {
-    border: 0;
-    border-top: 1px solid var(--color-rule);
-  }
+.btn-solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn-solid:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-solid:disabled:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 
-  .rule-thick {
-    border: 0;
-    border-top: 2px solid var(--color-ink);
-  }
+.link { color: var(--fg); }
+.link:hover { color: var(--accent); }
 
-  /* Classic masthead double rule: thick over thin. */
-  .rule-double {
-    border: 0;
-    height: 4px;
-    background:
-      linear-gradient(to bottom,
-        var(--color-ink) 0 2px,
-        transparent 2px 3px,
-        var(--color-rule-strong) 3px 4px);
-  }
+.navlink {
+    display: inline-flex;
+    align-items: center;
+    height: 2rem;
+    padding: 0 0.6rem;
+    border-radius: 6px;
+    color: var(--muted);
+    transition: color 160ms, background-color 160ms;
+}
+.navlink:hover { color: var(--fg); background: var(--raise); }
 
-  /* Column gutter rule between article columns. */
-  .col-rule {
-    border-left: 1px solid var(--color-rule);
-  }
+nav.scrolled { border-bottom-color: var(--line); }
 
-  /* Bordered paper panel - flat and warm. No shadow: ink sits on paper,
-     boxes do not float above the page. */
-  .paper-panel {
-    background-color: var(--color-paper-raised);
-    border: 1px solid var(--color-rule);
-  }
+/* ---- work ---- */
 
-  /* Emphasis inside injected article HTML: bold ink, nothing more. */
-  .ink-strong {
-    color: var(--color-ink);
-    font-weight: 700;
-  }
-
-  /* Highlighter pass. Deliberately rare - one item per view. */
-  .marker {
-    color: var(--color-ink);
-    background-image:
-      linear-gradient(transparent 42%,
-        var(--color-marker) 42%,
-        var(--color-marker) 100%);
-    padding: 0 0.14em 0.06em;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
-
-  /* Reversed-out block, like a boxed newspaper sidebar. */
-  .ink-block {
-    background-color: var(--color-ink);
-    color: var(--color-paper-raised);
-  }
-
-  /* The one headline word set in red. */
-  .headline-accent {
-    color: var(--color-accent);
-  }
-
-  /* Drop cap for the opening paragraph of a story. */
-  .dropcap::first-letter {
-    float: left;
-    font-family: var(--font-headline);
-    font-weight: 800;
-    font-size: 3.1em;
-    line-height: 0.82;
-    padding: 0.06em 0.12em 0 0;
-    color: var(--color-ink);
-  }
-
-  /* Print furniture. No screen life at all: the source line is display:none
-     until there is paper under it. */
-  .print-only {
-    display: none;
-  }
-
-  .hover-underline-animation {
-    display: inline-block;
+.shot {
     position: relative;
-  }
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--raise);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--fg) 4%, transparent), 0 24px 60px -30px color-mix(in srgb, var(--fg) 30%, transparent);
+}
+.shot img { display: block; width: 100%; height: auto; transition: transform 600ms cubic-bezier(.2,.7,.2,1); }
+.shot:hover img { transform: scale(1.012); }
 
-  .hover-underline-animation::after {
+.only-dark { display: none !important; }
+.dark .only-dark { display: block !important; }
+.dark .only-light { display: none !important; }
+
+.phones {
+    background:
+        radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--accent) 35%, transparent) 1px, transparent 0) 0 0 / 14px 14px,
+        var(--raise);
+    overflow: hidden;
+}
+.phone {
+    display: block;
+    height: auto;
+    border-radius: 18px 18px 0 0;
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    box-shadow: 0 -10px 40px -20px color-mix(in srgb, var(--fg) 35%, transparent);
+    transition: transform 500ms cubic-bezier(.2,.7,.2,1);
+}
+.phones:hover .phone { transform: translateY(-6px); }
+.phones:hover .phone:nth-child(2) { transform: translateY(-10px); }
+
+/* ---- engineering notes ---- */
+
+.note summary::-webkit-details-marker { display: none; }
+.note summary:hover { background: var(--raise); }
+.note:first-child summary { border-radius: 12px 12px 0 0; }
+.note:last-child:not([open]) summary { border-radius: 0 0 12px 12px; }
+.plus {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    flex: none;
+    color: var(--faint);
+}
+.plus::before, .plus::after {
     content: '';
     position: absolute;
+    inset: 5.25px 0 auto;
+    height: 1.5px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 200ms;
+}
+.plus::after { transform: rotate(90deg); }
+.note[open] .plus::after { transform: rotate(0deg); }
+
+/* ---- open source rows ---- */
+
+.row { transition: background-color 160ms; }
+.row:hover { background: var(--raise); }
+
+/* ---- form ---- */
+
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.field > span { font-family: var(--font-mono); font-size: 12px; color: var(--faint); }
+.field input, .field textarea {
     width: 100%;
-    transform: scaleX(0);
-    height: 1px;
-    bottom: -4px;
-    left: 0;
-    background-color: currentColor;
-    transform-origin: bottom right;
-    transition: transform 0.25s ease-out;
-  }
-
-  .hover-underline-animation:hover::after {
-    transform: scaleX(1);
-    transform-origin: bottom left;
-  }
+    padding: 0.7rem 0.85rem;
+    font: inherit;
+    font-size: 15px;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    resize: vertical;
+    transition: border-color 160ms, box-shadow 160ms;
+}
+.field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
-/* ------------------------------------------------------------------------- */
-/*  MISREGISTRATION - the red plate landing a hair off the black one         */
-/*                                                                           */
-/*  The rest of the page transition is transform and opacity on two elements */
-/*  in <PageTransition>. This is the part that has to reach the page's own   */
-/*  furniture, so it is a CSS animation armed by a data attribute that the   */
-/*  transition puts on the incoming page and takes off again once the sheet  */
-/*  has cleared.                                                             */
-/*                                                                           */
-/*  On a real press the second colour is laid down by a second plate, and if */
-/*  the sheet is a few thou out the red sits beside the black instead of on  */
-/*  it. So the two pieces of red furniture every page carries - the section  */
-/*  stamp, and a ghost of the masthead rule - land out of register and pull  */
-/*  in. 2px over 100ms, once. 4px if the page was never filed at all.        */
-/*                                                                           */
-/*  Unlayered on purpose, so nothing in Tailwind's utility layer outranks    */
-/*  it. Transform and opacity only, so none of it costs a repaint. Reduced   */
-/*  motion is covered twice over: the base layer stops every animation on    */
-/*  the page with !important, and the transition never arms the attribute.   */
-/* ------------------------------------------------------------------------- */
+/* ---- motion ---- */
 
-@keyframes press-register {
-  from {
-    transform: translate3d(var(--press-slip, 2px), -1px, 0);
-  }
-
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes press-ghost {
-  from {
-    opacity: 0.85;
-    transform: translate3d(var(--press-slip, 2px), 1px, 0);
-  }
-
-  to {
-    opacity: 0;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-[data-press] .kicker {
-  animation: press-register 100ms cubic-bezier(0.2, 0.7, 0.3, 1) 30ms both;
-}
-
-[data-press] .rule-double {
-  position: relative;
-}
-
-/* The rule is 4px of gradient; the ghost is the red half of it, off register. */
-[data-press] .rule-double::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 2px;
-  background-color: var(--color-accent);
-  pointer-events: none;
-  animation: press-ghost 130ms cubic-bezier(0.2, 0.7, 0.3, 1) 30ms both;
-}
-
-/* ------------------------------------------------------------------------- */
-/*  THE LATE EDITION GOING TO PRESS  ( changing edition )                    */
-/*                                                                           */
-/*  Same press, bigger job. A page change is a sheet coming out of a roller;  */
-/*  a change of edition is the whole run being printed again in the other     */
-/*  ink, so it is the same move at the same speed - one edge crossing the     */
-/*  screen from the top, the new edition behind it - only longer, because     */
-/*  there is more of it. 420ms against 220ms, on the same cylinder curve.     */
-/*                                                                           */
-/*  Two snapshots, no cross-fade. The incoming edition is UNCOVERED from the  */
-/*  top down (clip-path, one property, composited); the outgoing one is       */
-/*  clipped away 2px behind it. Nothing dissolves, because two editions of a  */
-/*  paper do not dissolve into one another - one is printed over the other.   */
-/*                                                                           */
-/*  The 2px the two snapshots deliberately leave between them is not empty:   */
-/*  the group behind them is press red, so what actually travels down the     */
-/*  screen is the second plate landing at the nip. It is the same red hairline*/
-/*  that rides the edge on every page change, and it is why this reads as     */
-/*  part of the site rather than as an effect bolted onto it.                 */
-/*                                                                           */
-/*  Scoped to .edition-turning, armed by src/theme/edition.ts for the length  */
-/*  of the pass only, so these rules can never reach another transition. And  */
-/*  the JS never starts one at all under prefers-reduced-motion: the edition  */
-/*  simply changes. The guard below is the belt to that pair of braces.       */
-/* ------------------------------------------------------------------------- */
-
-@keyframes edition-print {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes edition-clear {
-  from {
-    clip-path: inset(2px 0 0 0);
-  }
-
-  to {
-    clip-path: inset(calc(100% + 2px) 0 0 0);
-  }
-}
-
-/* NOTHING ELSE MOVES WHILE THE SHEET DOES.
-   The page already carries two long colour transitions from before there was
-   an edition to change - 300ms on the body, 500ms on the app root - and a
-   200ms one on the navbar. Left alone they are still in flight when the
-   browser renders the incoming edition, so the new page is captured halfway
-   between the two stocks and the whole pass reads as a grey dissolve, which
-   is the one thing it is not. The edge is doing the moving; every colour
-   under it changes on a single frame. */
-html.edition-turning *,
-html.edition-turning *::before,
-html.edition-turning *::after {
-  transition: none !important;
-}
-
-html.edition-turning::view-transition-group(root) {
-  background-color: var(--color-accent);
-}
-
-/* The UA blends the pair additively for its cross-fade. Left on, the two
-   editions would add up to a washed-out third one along the edge. */
-html.edition-turning::view-transition-old(root),
-html.edition-turning::view-transition-new(root) {
-  mix-blend-mode: normal;
-}
-
-html.edition-turning::view-transition-new(root) {
-  animation: edition-print 420ms cubic-bezier(0.3, 0.62, 0.4, 1) both;
-}
-
-html.edition-turning::view-transition-old(root) {
-  animation: edition-clear 420ms cubic-bezier(0.3, 0.62, 0.4, 1) both;
-}
+.reveal { opacity: 0; transform: translateY(10px); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-
-  html.edition-turning::view-transition-old(root),
-  html.edition-turning::view-transition-new(root) {
-    animation: none;
-  }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .shot img, .phone { transition: none; }
 }
-
-/* ---- the same pass, by hand -------------------------------------------------
-   Firefox, and Safari before 18, have no view transitions. They get the sheet
-   from <PageTransition> instead: the OUTGOING stock laid over the viewport on
-   the frame the edition changes, then pulled off the bottom of the screen.
-   The new edition is underneath from the first frame, so again the only thing
-   that moves is the edge - carrying the same rule, and the same red hairline
-   2px ahead of it at the nip. Built and driven from src/theme/edition.ts;
-   colours are set on the element there, off the outgoing theme. */
-
-.edition-sheet {
-  position: fixed;
-  inset: 0;
-  /* Over the console (z-100) and everything under it: the edition changes
-     across the whole screen at once or it is not an edition. */
-  z-index: 120;
-  pointer-events: none;
-  background-repeat: repeat;
-  background-size: 260px 260px;
-  border-top-width: 1px;
-  border-top-style: solid;
-  will-change: transform;
-}
-
-.edition-nip {
-  position: absolute;
-  top: -2px;
-  right: 0;
-  left: 0;
-  height: 1px;
-  opacity: 0.6;
-}
-
-/* ------------------------------------------------------------------------- */
-/*  THE PRINTED EDITION                                                      */
-/*                                                                           */
-/*  Ctrl+P is not a screenshot of the interface. Somebody printing this is    */
-/*  printing a document, most likely /projects/pinlyx, to read away from a    */
-/*  screen or to put in front of somebody else, so the sheet that comes out   */
-/*  is set as a newspaper page and nothing else.                              */
-/*                                                                           */
-/*  What changes:                                                            */
-/*    - every piece of screen chrome leaves. Nothing fixed, nothing you can   */
-/*      click, no contents column, no games, no wire strip.                   */
-/*    - the stock goes to plain white and the ink to black. The grain is a    */
-/*      screen texture; on paper it is only toner. print-color-adjust is      */
-/*      deliberately NOT forced, so the browser stays free to drop fills.     */
-/*    - the long case study runs in two columns with a gutter rule, which is  */
-/*      the right measure on paper and the wrong one on a screen.             */
-/*    - external links carry their URL, because a link you cannot click is    */
-/*      only useful if you can read where it went.                            */
-/*                                                                           */
-/*  Every colour below is set once, on the theme variables, so the whole      */
-/*  press run re-inks for paper from one block. This sits outside every       */
-/*  cascade layer on purpose: unlayered rules beat Tailwind's layered theme.  */
-/* ------------------------------------------------------------------------- */
 
 @media print {
-
-  /* ---- sheet ------------------------------------------------------------ */
-  @page {
-    size: A4;
-    margin: 16mm 15mm 18mm;
-  }
-
-  /* Folio, in its own rule: a renderer that does not understand margin boxes
-     drops this one and still keeps the page size above.
-
-     Chrome does draw it, and it stands down when the reader has left Chrome's
-     own headers and footers switched on in the print dialog, so the sheet
-     never carries two page numbers. */
-  @page {
-    @bottom-right {
-      content: counter(page) " / " counter(pages);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 8pt;
-      color: #555555;
-    }
-  }
-
-  /* ---- re-ink for paper ------------------------------------------------- */
-  :root,
-  :root.dark,
-  .dark {
-    /* Whatever is on the stand, what comes out of the printer is the morning
-       edition on white stock. Nobody wants a black A4 sheet, and a UA that
-       took `color-scheme: dark` at its word would ink the form controls to
-       match one. */
-    color-scheme: light;
-
-    --color-paper: #ffffff;
-    --color-paper-raised: #ffffff;
-    --color-paper-sunk: #ffffff;
-    --color-paper-edge: #ffffff;
-
-    --color-ink: #000000;
-    --color-ink-body: #000000;
-    --color-ink-muted: #333333;
-    --color-ink-faint: #444444;
-
-    --color-rule: #bbbbbb;
-    --color-rule-strong: #888888;
-    --color-rule-ink: #000000;
-
-    /* One ink. The press red is a screen accent; on a mono printer it comes
-       out a muddy grey that reads as a mistake. */
-    --color-accent: #000000;
-    --color-accent-deep: #000000;
-    --color-accent-soft: #000000;
-    --color-stamp: #ffffff;
-    --color-stamp-ink: #000000;
-    --color-marker: transparent;
-
-    --color-white: #ffffff;
-    --color-black: #000000;
-    --color-gray-50: #ffffff;
-    --color-gray-100: #ffffff;
-    --color-gray-200: #dddddd;
-    --color-gray-300: #bbbbbb;
-    --color-gray-400: #444444;
-    --color-gray-500: #333333;
-    --color-gray-600: #333333;
-    --color-gray-700: #000000;
-    --color-gray-800: #000000;
-    --color-gray-900: #000000;
-
-    --paper-noise: none;
-  }
-
-  html,
-  body {
-    background: #ffffff !important;
-    background-image: none !important;
-    color: #000000 !important;
-  }
-
-  body {
-    font-size: 10.5pt;
-    line-height: 1.5;
-  }
-
-  /* Nothing floats on paper. */
-  * {
-    box-shadow: none !important;
-    text-shadow: none !important;
-  }
-
-  /* A sheet sent to the printer mid-transition carries no press furniture. */
-  [data-press] .rule-double::after {
-    display: none !important;
-  }
-
-  /* ---- screen chrome leaves --------------------------------------------- */
-  [data-print="hide"],
-  nav,
-  footer,
-  button,
-  .print-hide {
-    display: none !important;
-  }
-
-  /* ---- print only furniture --------------------------------------------- */
-  .print-only {
-    display: block;
-  }
-
-  /* ---- geometry --------------------------------------------------------- */
-  .min-h-screen {
-    min-height: 0 !important;
-  }
-
-  .container {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
-
-  /* The page mastheads clear a fixed navbar that is no longer there. */
-  header {
-    padding-top: 0 !important;
-    padding-bottom: 8pt !important;
-  }
-
-  main {
-    padding-bottom: 0 !important;
-  }
-
-  section {
-    margin-bottom: 14pt !important;
-  }
-
-  /* Screen whitespace is generous on purpose; on paper it is wasted sheets. */
-  .mb-16,
-  .mb-14,
-  .mb-12,
-  .mt-20,
-  .mt-12,
-  .my-12,
-  .my-10 {
-    margin-top: 0 !important;
-    margin-bottom: 8pt !important;
-  }
-
-  .pb-16,
-  .pb-12,
-  .pt-12 {
-    padding-top: 0 !important;
-    padding-bottom: 6pt !important;
-  }
-
-  /* ---- type ------------------------------------------------------------- */
-  .masthead {
-    font-size: 30pt !important;
-    line-height: 0.95;
-    margin-bottom: 6pt !important;
-  }
-
-  .standfirst {
-    font-size: 11pt !important;
-    line-height: 1.45;
-  }
-
-  /* The stamp is reversed out of red on screen. With fills dropped it would
-     print as nothing, so on paper it becomes a ruled box. */
-  .kicker {
-    background: none !important;
-    color: #000000 !important;
-    border: 0.75pt solid #000000;
-    padding: 0.24em 0.55em 0.2em;
-  }
-
-  .ink-block {
-    background: none !important;
-    color: #000000 !important;
-    border: 0.75pt solid #000000;
-  }
-
-  /* Highlighter becomes what emphasis is on paper: a rule under the words. */
-  .marker {
-    background-image: none !important;
-    padding: 0;
-    text-decoration: underline;
-    text-decoration-thickness: 0.5pt;
-    text-underline-offset: 2pt;
-    text-decoration-color: #777777;
-  }
-
-  /* The gradient double rule is a background, so it is redrawn with borders. */
-  .rule-double {
-    height: 1.5pt !important;
-    background: none !important;
-    border-top: 1.75pt solid #000000;
-    border-bottom: 0.5pt solid #666666;
-  }
-
-  /* ---- two columns, the way a page is actually set ---------------------- */
-  .print-columns {
-    columns: 2;
-    column-gap: 16pt;
-    column-rule: 0.4pt solid #cccccc;
-  }
-
-  /* Standing heads and pictures cross the gutter. */
-  .print-span,
-  .print-columns figure {
-    column-span: all;
-  }
-
-  .print-columns figure {
-    margin: 8pt 0 10pt !important;
-  }
-
-  /* Newspaper measure: the column is narrow, so the body drops with it. */
-  .print-columns p,
-  .print-columns li,
-  .print-columns dd,
-  .print-columns dt {
-    font-size: 9.5pt !important;
-    line-height: 1.45 !important;
-  }
-
-  .print-columns h2 {
-    font-size: 17pt !important;
-  }
-
-  .print-columns h3 {
-    font-size: 9pt !important;
-  }
-
-  /* ---- where the paper is allowed to break ------------------------------ */
-  h1,
-  h2,
-  h3,
-  h4,
-  .label,
-  dt {
-    break-after: avoid;
-    page-break-after: avoid;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  figure,
-  img,
-  svg,
-  tr,
-  li,
-  dl > div,
-  figcaption,
-  .paper-panel {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  figcaption {
-    break-before: avoid;
-    page-break-before: avoid;
-  }
-
-  p {
-    orphans: 3;
-    widows: 3;
-  }
-
-  /* A boxed list is often longer than what is left of the sheet; let it break
-     between its own items rather than jump a whole page to stay whole. */
-  .paper-panel:has(li) {
-    break-inside: auto;
-    page-break-inside: auto;
-  }
-
-  /* ---- pictures --------------------------------------------------------- */
-  img {
-    max-width: 100% !important;
-    height: auto !important;
-  }
-
-  /* The night edition prints its screenshots a shade light so they do not
-     glare off dark stock. On white stock there is nothing to glare off. */
-  .dark figure img {
-    opacity: 1;
-  }
-
-  /* No !important here: the runtime diagram carries its own max-width and
-     overriding it blows a 380 unit drawing up to full page width, which is
-     how a two page tall picture and a blank sheet behind it happen. */
-  svg {
-    max-width: 100%;
-  }
-
-  /* On screen the drawing stacks into a tall single column, which is right on
-     a phone and wrong on A4: at full height it eats a whole sheet on its own.
-     Capped, it sits inside the spread with the caption under it. */
-  .print-columns figure svg {
-    width: auto !important;
-    height: auto !important;
-    max-height: 820px;
-    margin-inline: auto;
-  }
-
-  /* ---- links you cannot click ------------------------------------------- */
-  a {
-    color: #000000 !important;
-    text-decoration: underline;
-  }
-
-  /* Only real outside sources. Internal navigation is relative, so it never
-     matches, and anything already showing its own URL opts out. */
-  a[href^="http"]:not([data-print-url="off"])::after {
-    content: " (" attr(href) ")";
-    font-size: 0.85em;
-    font-weight: 400;
-    /* The URL is a URL, whatever case the link it hangs off is set in. */
-    text-transform: none;
-    letter-spacing: 0;
-    word-break: break-all;
-    color: #444444;
-  }
-
-  /* An icon link has no text to hang a URL off: the address would stack up
-     one character wide inside a 44px square. Those stay silent. */
-  a:has(> svg)::after {
-    content: none !important;
-  }
-
-  /* ---- the source line -------------------------------------------------- */
-  .print-only.folio {
-    margin-bottom: 6pt;
-    color: #444444;
-  }
-
-  .print-only:not(.folio) {
-    margin-top: 10pt;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+    nav, canvas, form { display: none !important; }
+    .reveal { opacity: 1; transform: none; }
 }

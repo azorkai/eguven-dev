@@ -1,13 +1,13 @@
 {
-  "name": "Emirhan Güven — Full Stack Developer",
+  "name": "Emirhan Güven · Full Stack Developer",
   "short_name": "eguven.dev",
   "description": "Portfolio of Emirhan Güven, full stack developer in Istanbul working in .NET and React.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
-  "theme_color": "#f6f2e9",
-  "background_color": "#f6f2e9",
+  "theme_color": "#0b0b0c",
+  "background_color": "#0b0b0c",
   "icons": [
     {
       "src": "/favicon.svg",

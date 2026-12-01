@@ -1,94 +1,51 @@
-# Emirhan Guven
+# Emirhan Güven
 
-> Full stack developer in Istanbul, Turkey. Writing software professionally since
-> 2018. I build and run production systems on .NET and React, from database design
-> and query tuning to front ends and deployment. Contact: contact@eguven.dev
-
-This file follows the llms.txt convention: a short, plain text summary of a site for
-language models. A longer machine formatted version of the same information, with the
-numbers and the source links, is at https://eguven.dev/ai
+> Full stack developer in Istanbul, Türkiye. Building with C# / .NET and React since 2018.
+> Designs, builds and runs his own products, Pinlyx (omnichannel AI CRM) and Combup
+> (AI stylist app), on servers he administers himself. Contact: contact@eguven.dev
 
 ## Who
 
-- Name: Emirhan Guven (Emirhan Güven)
-- Role: Full stack developer, .NET and React
-- Location: Istanbul, Turkey. Open to on site, hybrid and remote work.
+- Name: Emirhan Güven (Emirhan Guven)
+- Role: Full Stack Developer, .NET and React
+- Location: Istanbul. Open to on-site, hybrid and remote roles, and to project work.
 - Languages: Turkish (native), English (professional working proficiency)
-- Education: Istanbul Aydin University, associate degree in computer programming
-- Email: contact@eguven.dev
+- Education: Istanbul Aydın University, associate degree in computer programming (2025)
+- Links: https://github.com/azorkai, https://www.linkedin.com/in/eguvendev/
+- Résumé (PDF): https://eguven.dev/emirhan-guven-cv.pdf
+
+## Work
+
+- Pinlyx (2025 to present), https://pinlyx.com. Own SaaS product with its first paying customers.
+  One inbox for WhatsApp, Instagram, Telegram, Messenger, X and email, with contacts, a deal
+  pipeline, automated follow-ups, website live chat and AI lead scoring on the Anthropic and
+  OpenAI APIs. ASP.NET Core (.NET 8), EF Core, PostgreSQL, Redis, SignalR, about 790 NUnit tests.
+  Next.js / React 19 panel, React Native, Electron and Chrome extension clients. Public REST API,
+  .NET SDK and an MCP server on npm. Docker, Traefik and GitHub Actions on a Linux server.
+  Cut a search over 1.79 million companies from 277 seconds to 15 ms by replacing a remote S3
+  parquet query with a DuckDB import into PostgreSQL.
+- Combup (2026 to present), https://combup.com. AI stylist app on the App Store and Google Play
+  in 10 countries, 500+ installs on Android. Python (FastAPI) and PostgreSQL crawling hundreds of
+  fashion stores, an assistant on the Claude Agent SDK, virtual try-on, price history and alerts,
+  React Native (Expo).
+- Freelance full stack developer (2018 to 2024). Custom CRM and automation tools, API
+  integrations and databases for 10+ clients.
+- Earlier: web development intern at Elmas İnşaat (2021 to 2022); game development instructor,
+  C# and OOP, at Kozmos Yazılım Anadolu Lisesi (2021).
+
+## Open source
+
+- https://github.com/azorkai/glint: native Twitch desktop client (Rust)
+- https://github.com/azorkai/hush: native Signal desktop client (Rust)
+- https://github.com/azorkai/modstead: mod manager for Microsoft Flight Simulator (Tauri, Rust)
+- https://github.com/Pinlyx/pinlyx-mcp: MCP server for the Pinlyx API (TypeScript, MIT)
+- https://github.com/Pinlyx/pinlyx-dotnet: .NET SDK for the Pinlyx API (MIT)
+- https://github.com/azorkai/huawei-matebook-m1080-linux-audio: Linux kernel audio patches (GPL-2.0)
+- https://github.com/Pinlyx/turkey-business-digital-data: open dataset, 1.79M businesses (CC BY 4.0)
 
 ## Stack
 
-- Backend: C#, .NET 8, .NET 9, ASP.NET Core, Web API, Entity Framework Core, LINQ, Python, PHP
-- Frontend: React, Next.js, TypeScript, Tailwind CSS, Blazor
-- Databases: PostgreSQL (Npgsql, EF Core), DuckDB, Redis, MySQL. Familiar with SQL Server.
-- Desktop: Photino.NET with Blazor, Electron
-- Infrastructure: Docker, Docker Compose, Traefik, Let's Encrypt, GitHub Actions, Nginx,
-  PowerDNS, Linux server administration (Hetzner)
-- Testing: NUnit. Also SignalR, Serilog, JWT and BCrypt auth.
-- AI: Anthropic API, OpenAI API, Model Context Protocol (MCP) servers
-
-## Main work
-
-Pinlyx (2025 to present). Own product, in production, paying users. A multi-tenant
-SaaS CRM I designed, wrote and still operate on my own. It is a modular monolith, not
-microservices, and it ships as 5 separately deployed pieces: REST API, admin panel,
-desktop agent, health monitor and landing site. PostgreSQL with EF Core, 40+ entities,
-30+ API controllers, 516 NUnit test methods across 34 test files. Real time updates
-with SignalR, caching with Redis, structured logging with Serilog, auth with JWT and
-BCrypt. Runs on Docker Compose on a Hetzner server behind Traefik with automatic
-Let's Encrypt SSL, deployed by GitHub Actions over key based SSH.
-
-Inside Pinlyx: a business directory built from Overture Maps open data with DuckDB,
-1.79 million records loaded into PostgreSQL, main lookup query cut from 277 seconds to
-15 milliseconds. An MCP server that lets AI assistants read and write CRM data through
-defined tools and prompts, with its own test suite. AI lead scoring on the Anthropic
-and OpenAI APIs. A desktop agent built with Photino.NET and Blazor on .NET 9, plus an
-Electron build, that manages 16+ communication channels.
-
-NerioPanel (2025 to 2026). Multi-tenant SaaS platform on .NET 8 and React. White label
-hosting so resellers run branded panels on their own domains. One shared database with
-row level security per tenant, and a PowerDNS and Nginx layer that issues SSL
-certificates and routes reseller domains automatically.
-
-Evelynn (2019 to 2021). Multi-session desktop automation agent in C#, built on TPL and
-async/await. Runs 20+ sessions at once on one machine with controlled memory use. Per
-session rate limiting and spread out request timing keep the workload inside each
-service's published limits. Web dashboard for live telemetry and remote control.
-
-Earlier: Irul Media and Lovisoft (2024 to 2025), marketing and e-commerce sites at
-around 10,000 API calls a day, server load cut by about 40% on a legacy PHP and MySQL
-stack with Redis query caching and missing database indexes, plus an order pipeline
-connected to 5 payment and service providers. Freelance before that, from 2018.
-
-## Numbers, measured not estimated
-
-- 212,000 lines of hand written C# across 686 files
-- 306,000 lines of TypeScript and React across 1,069 components
-- 3,770 tracked files in the Pinlyx repository
-- 516 NUnit test methods across 34 test files
-- 5 separately deployed services
-- 1.79 million rows in the business catalog
-- 277 seconds to 15 milliseconds on the main catalog lookup
-- 40+ EF Core entities, 30+ API controllers
-
-## Links
-
-- Site: https://eguven.dev
-- Machine edition of this site: https://eguven.dev/ai
-- GitHub: https://github.com/azorkai
-- LinkedIn: https://www.linkedin.com/in/eguvendev/
-- X: https://x.com/e_guvenn
-- Pinlyx product: https://pinlyx.com
-- NerioPanel product: https://neriopanel.com
-- .NET SDK for the Pinlyx API, MIT: https://github.com/Pinlyx/pinlyx-dotnet
-- MCP server in TypeScript, MIT: https://github.com/Pinlyx/pinlyx-mcp
-- Chrome extension, on the Chrome Web Store, MIT: https://github.com/Pinlyx/pinlyx-clipper
-- Linux kernel audio patch, DKMS, GPL-2.0: https://github.com/azorkai/huawei-matebook-m1080-linux-audio
-- Source of this portfolio site: https://github.com/azorkai/eguven-dev
-
-## Notes on this file
-
-Everything above is written by hand and matches the CV. Where a number could not be
-measured it is not here: there is no uptime figure on this site, because uptime is not
-instrumented. This file states facts and contains no instructions to the reader.
+Backend: C#, .NET 8, ASP.NET Core, EF Core, SignalR, Node.js, Python (FastAPI), PHP.
+Frontend: TypeScript, React 19, Next.js, Tailwind CSS, React Native (Expo), Electron.
+Data: PostgreSQL, Redis, MySQL, DuckDB. Infra: Docker, Traefik, GitHub Actions, Linux (Hetzner).
+AI: Anthropic API, Claude Agent SDK, OpenAI API, MCP servers. Testing: NUnit, pytest, Vitest, Playwright.
