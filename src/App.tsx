@@ -349,11 +349,14 @@ export default function App() {
 
     /* sections fade in once as they enter, nothing more */
     useEffect(() => {
-        const els = document.querySelectorAll('.reveal');
+        /* Only what starts below the fold is held back. Anything already on
+           screen (a tall window, a print, a crawler's snapshot) is never hidden. */
         const io = new IntersectionObserver((entries) => {
-            entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-        }, { rootMargin: '0px 0px -10% 0px' });
-        els.forEach((el) => io.observe(el));
+            entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('.reveal').forEach((el) => {
+            if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('pending'); io.observe(el); }
+        });
         return () => io.disconnect();
     }, []);
 
