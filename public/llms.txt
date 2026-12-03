@@ -40,6 +40,7 @@ No ranking or ROAS guarantees.
 - Role: Full Stack Developer, .NET and React
 - Location: Istanbul. Works remotely, in Turkish and English, with businesses in Türkiye and abroad.
   Also open to full-time full stack and backend roles.
+- Editions: English https://eguven.dev/ and Turkish https://eguven.dev/tr
 - Education: Istanbul Aydın University, associate degree in computer programming (2025)
 - Links: https://github.com/azorkai, https://www.linkedin.com/in/eguvendev/
 - Résumé (PDF): https://eguven.dev/emirhan-guven-cv.pdf

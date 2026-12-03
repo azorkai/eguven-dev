@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import contactRoutes from './routes/contact.js';
 import legalRoutes from './routes/legal.js';
+import { PAGES, OG_IMAGE, jsonLd, urlFor } from './seo.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -40,11 +41,10 @@ app.use((req, res, next) => {
 });
 app.use(express.json({ limit: '64kb' }));
 
-/* Site arama motorlarına kapalı. Header, HTML meta'dan ayrı bir katman: statik
-   dosyalara (llms.txt, sitemap.xml, resimler), /api'ye ve JS'siz yasal
-   sayfalara da ulaşır. robots.txt bilerek Disallow demiyor; crawler sayfaya
-   giremezse noindex'i göremez ve adres indekste kalabilir. */
-app.use((req, res, next) => {
+/* Arama motorlarına açık: sayfalara X-Robots-Tag yok. Yalnızca API'ye ve bilerek
+   gizli tutulan yasal sayfalara (/legal, ayrıca kendi meta robots'ları var)
+   noindex başlığı gider. */
+app.use(['/api', '/legal'], (req, res, next) => {
     res.set('X-Robots-Tag', 'noindex, nofollow');
     next();
 });
@@ -86,9 +86,13 @@ const MOVED = {
     '/ai': '/',
 };
 
+/* /tr/<old path> lands on the Turkish edition's own anchor. */
+const withTr = (to) => (to === '/' ? '/tr' : `/tr${to.slice(1)}`);
+
 app.use((req, res, next) => {
-    const to = MOVED[req.path.replace(/\/+$/, '') || '/'];
-    if (to) return res.redirect(301, to);
+    const clean = req.path.replace(/\/+$/, '') || '/';
+    if (MOVED[clean]) return res.redirect(301, MOVED[clean]);
+    if (clean.startsWith('/tr/') && MOVED[clean.slice(3)]) return res.redirect(301, withTr(MOVED[clean.slice(3)]));
     next();
 });
 
@@ -100,63 +104,78 @@ app.use((req, res, next) => {
 app.use(express.static(path.join(__dirname, '../dist'), { index: false }));
 
 /* ---------------------------------------------------------------------------
- *  SOCIAL CARDS
+ *  THE HEAD, PER LANGUAGE
  *
- *  A crawler from LinkedIn, Slack or X reads the HTML it is given and stops.
- *  It runs no JavaScript, so a single page app that writes its own meta tags
- *  in React has, as far as every one of them is concerned, no meta tags at
- *  all: the link renders as a bare URL. The head has to be right in the
- *  response, which means here.
+ *  A crawler from Google, LinkedIn, Slack or X reads the HTML it is given and
+ *  stops (or renders later, on its own schedule). A single page app that writes
+ *  its own meta tags in React has, as far as the first fetch is concerned, none:
+ *  the head has to be right in the response, which means here.
  *
- *  Titles and descriptions are in English on purpose. This is the shared
- *  document that a link preview is built from, and the site's default
- *  edition is English; the reader's own language is applied by React a
- *  moment later, in the page they actually see.
+ *  Two editions, two addresses: `/` is English, `/tr` is Turkish. Each gets its
+ *  own <html lang>, title, description, canonical, hreflang pair (plus
+ *  x-default), og:locale and JSON-LD, from server/seo.js. There is deliberately
+ *  no redirect by browser language: Googlebot crawls from the US and must see
+ *  both editions at their own addresses. The language button is a plain link.
  * ------------------------------------------------------------------------- */
-
-const SITE = 'https://eguven.dev';
-const OG_IMAGE = `${SITE}/og-default.png`;
-
-const CARDS = {
-    '/': {
-        title: 'Güven Yazılım · AI agents, CRM automation and SEO',
-        description:
-            'One-person studio in Istanbul. AI agents and MCP servers, CRM automation, SEO, Google and Meta ads, X growth and web software for small businesses. Fixed scope, fixed price.',
-    },
-};
 
 const escapeAttr = (value) =>
     String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-const cardFor = (pathname) => CARDS[pathname.replace(/\/+$/, '') || '/'] || CARDS['/'];
-
 /* Read once. The file only changes on deploy, and a deploy restarts this. */
 const shell = fs.readFileSync(path.join(__dirname, '../dist/index.html'), 'utf8');
 
-const sendShell = (req, res) => {
-    const card = cardFor(req.path);
-    const url = SITE + (req.path === '/' ? '/' : req.path.replace(/\/+$/, ''));
-    const tags = [
+/* Which edition an address belongs to, and whether the address is real. */
+const resolve = (pathname) => {
+    if (pathname === '/') return { lang: 'en', ok: true };
+    if (pathname === '/tr') return { lang: 'tr', ok: true };
+    return { lang: pathname.startsWith('/tr/') ? 'tr' : 'en', ok: false };
+};
+
+const renderShell = (lang, ok) => {
+    const page = PAGES[lang];
+    const other = lang === 'en' ? 'tr' : 'en';
+    const url = urlFor(lang);
+    const head = [
         `<meta property="og:type" content="website" />`,
         `<meta property="og:site_name" content="eguven.dev" />`,
-        `<meta property="og:url" content="${escapeAttr(url)}" />`,
-        `<meta property="og:title" content="${escapeAttr(card.title)}" />`,
-        `<meta property="og:description" content="${escapeAttr(card.description)}" />`,
+        `<meta property="og:locale" content="${page.locale}" />`,
+        `<meta property="og:locale:alternate" content="${PAGES[other].locale}" />`,
+        `<meta property="og:url" content="${url}" />`,
+        `<meta property="og:title" content="${escapeAttr(page.title)}" />`,
+        `<meta property="og:description" content="${escapeAttr(page.description)}" />`,
         `<meta property="og:image" content="${OG_IMAGE}" />`,
         `<meta property="og:image:width" content="1200" />`,
         `<meta property="og:image:height" content="630" />`,
-        `<meta property="og:image:alt" content="Güven Yazılım: AI agents, CRM automation and SEO for small businesses" />`,
+        `<meta property="og:image:alt" content="${escapeAttr(page.ogAlt)}" />`,
         `<meta name="twitter:card" content="summary_large_image" />`,
         `<meta name="twitter:creator" content="@e_guvenn" />`,
-        `<meta name="twitter:title" content="${escapeAttr(card.title)}" />`,
-        `<meta name="twitter:description" content="${escapeAttr(card.description)}" />`,
+        `<meta name="twitter:title" content="${escapeAttr(page.title)}" />`,
+        `<meta name="twitter:description" content="${escapeAttr(page.description)}" />`,
         `<meta name="twitter:image" content="${OG_IMAGE}" />`,
-        `<link rel="canonical" href="${escapeAttr(url)}" />`,
-    ].join('\n  ');
+        `<link rel="canonical" href="${url}" />`,
+        `<link rel="alternate" hreflang="en" href="${urlFor('en')}" />`,
+        `<link rel="alternate" hreflang="tr" href="${urlFor('tr')}" />`,
+        `<link rel="alternate" hreflang="x-default" href="${urlFor('en')}" />`,
+        /* `<` is escaped so no string in the graph can close the script block. */
+        `<script type="application/ld+json">${JSON.stringify(jsonLd(lang)).replace(/</g, '\u003c')}</script>`,
+    ];
 
-    /* Anything that is not the front page and was not handled above never existed:
-       say so, while still showing the page. */
-    res.status(req.path === '/' ? 200 : 404).type('html').send(shell.replace('</head>', `  ${tags}\n</head>`));
+    /* An address that does not exist still shows the page (status 404), but must
+       not claim a canonical or an alternate, and must stay out of the index. */
+    const tags = ok ? head : [`<meta name="robots" content="noindex" />`];
+
+    return shell
+        .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
+        .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(page.title)}</title>`)
+        .replace(/<meta name="description"[\s\S]*?\/>/, `<meta name="description" content="${escapeAttr(page.description)}" />`)
+        .replace('</head>', `  ${tags.join('\n  ')}\n</head>`);
+};
+
+const sendShell = (req, res) => {
+    /* /tr/ is the same page as /tr: one address per page. */
+    if (req.path === '/tr/') return res.redirect(301, '/tr');
+    const { lang, ok } = resolve(req.path);
+    res.status(ok ? 200 : 404).type('html').send(renderShell(lang, ok));
 };
 
 /* Both, deliberately. In Express 5 `/*splat` requires at least one segment,

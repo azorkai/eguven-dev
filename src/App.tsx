@@ -36,6 +36,8 @@ function usePref<T extends string>(key: string, initial: () => T) {
     return [value, set] as const;
 }
 
+const langFromPath = (pathname: string): Lang => (pathname === '/tr' || pathname.startsWith('/tr/') ? 'tr' : 'en');
+
 /* ------------------------------------------------------------------ bits */
 
 function Section({ id, label, children }: { id: string; label: string; children: ReactNode }) {
@@ -461,7 +463,9 @@ function Contact({ t, theme }: { t: Copy; theme: 'light' | 'dark' }) {
 /* ------------------------------------------------------------------ app */
 
 export default function App() {
-    const [lang, setLang] = usePref<Lang>('eg:lang', () => (navigator.language?.toLowerCase().startsWith('tr') ? 'tr' : 'en'));
+    /* The edition is the address: / is English, /tr is Turkish. No guessing from
+       the browser's language, so a crawler sees both editions where they live. */
+    const lang = langFromPath(window.location.pathname);
     const [theme, setTheme] = usePref<'light' | 'dark'>('eg:theme', () => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     const t = COPY[lang];
     const navRef = useRef<HTMLElement>(null);
@@ -512,9 +516,19 @@ export default function App() {
                             <a href="#contact" className="navlink">{t.nav.contact}</a>
                         </div>
                         <span className="mx-2 hidden h-4 w-px bg-line md:block" />
-                        <button type="button" onClick={() => setLang(lang === 'en' ? 'tr' : 'en')} className="navlink mono uppercase" aria-label="Language">
+                        <a
+                            href={lang === 'en' ? '/tr' : '/'}
+                            hrefLang={lang === 'en' ? 'tr' : 'en'}
+                            onClick={(e) => {
+                                /* Keep the reader on the same section when they switch. */
+                                e.preventDefault();
+                                window.location.assign((lang === 'en' ? '/tr' : '/') + window.location.hash);
+                            }}
+                            className="navlink mono uppercase"
+                            aria-label={lang === 'en' ? 'Türkçe' : 'English'}
+                        >
                             {lang === 'en' ? 'TR' : 'EN'}
-                        </button>
+                        </a>
                         <button type="button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="navlink" aria-label="Theme">
                             {theme === 'dark' ? <Sun /> : <Moon />}
                         </button>
