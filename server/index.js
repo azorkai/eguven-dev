@@ -6,7 +6,6 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import contactRoutes from './routes/contact.js';
-import blogRoutes from './routes/blog.js';
 import legalRoutes from './routes/legal.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -22,7 +21,23 @@ const PORT = process.env.PORT || 5000;
    rate limit bucket and hand Turnstile the wrong address to score. */
 app.set('trust proxy', 1);
 
-app.use(cors());
+/* The page and the API share an origin, so cross-origin access is not needed.
+   Only the site's own origins are allowed, in case the form is ever embedded. */
+app.use(cors({ origin: ['https://eguven.dev', 'https://www.eguven.dev'] }));
+
+/* Response headers for every answer (pages, API, static files). Traefik adds
+   none of these. CSP is left out on purpose: the page has an inline theme
+   script plus Ahrefs and Turnstile, so it needs a report-only trial first. */
+app.use((req, res, next) => {
+    res.set({
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'DENY',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+        'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+    });
+    next();
+});
 app.use(express.json({ limit: '64kb' }));
 
 /* Site arama motorlarına kapalı. Header, HTML meta'dan ayrı bir katman: statik
@@ -44,7 +59,6 @@ app.get('/api/config', (req, res) => {
 });
 
 app.use('/api/contact', contactRoutes);
-app.use('/api/posts', blogRoutes);
 
 /* Mobil uygulamaların yasal belgeleri. SPA kabuğundan ÖNCE bağlanır: aşağıdaki
    `/*splat` her adresi React'e yollar ve buradaki tam HTML hiç çalışmazdı.

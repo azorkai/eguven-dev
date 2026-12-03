@@ -130,6 +130,12 @@ router.post('/', async (req, res) => {
     if (!token) {
         return res.status(400).json({ error: 'Please complete the captcha' });
     }
+    if (typeof email !== 'string' || email.length > 254 || !/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/.test(email)) {
+        return res.status(400).json({ error: 'Please enter a valid email address' });
+    }
+    if (typeof name !== 'string' || typeof message !== 'string') {
+        return res.status(400).json({ error: 'Please fill in all fields' });
+    }
 
     if (rateLimited(req.ip || 'unknown')) {
         return res
@@ -180,10 +186,12 @@ router.post('/', async (req, res) => {
 
     try {
         await transporter.sendMail({
-            from: `"${String(name).slice(0, 100)} via eguven.dev" <${from}>`,
+            /* Object form, and the visitor's name stripped of anything that could
+               open a second address or header: it is only a display label. */
+            from: { name: `${name.replace(/["<>\r\n\\,;]/g, ' ').slice(0, 100).trim()} via eguven.dev`, address: from },
             replyTo: email,
             to: process.env.EMAIL_TO,
-            subject: `eguven.dev, message from ${name}`,
+            subject: `eguven.dev, message from ${name.replace(/[\r\n]+/g, ' ').slice(0, 100)}`,
             text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
             html:
                 `<p><strong>Name:</strong> ${escapeHtml(name)}</p>` +
