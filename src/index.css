@@ -211,3 +211,13 @@ nav.scrolled { border-bottom-color: var(--line); }
     nav, canvas, form { display: none !important; }
     .reveal.pending { opacity: 1; transform: none; }
 }
+
+/* ---- Güven Yazılım mark ---- */
+
+.mark {
+    display: inline-block;
+    flex: none;
+    background-color: var(--accent);
+    -webkit-mask: url('/guven-isaret.svg') center / contain no-repeat;
+    mask: url('/guven-isaret.svg') center / contain no-repeat;
+}

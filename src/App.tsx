@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Turnstile } from '@marsidev/react-turnstile';
 import Halftone from './Halftone';
-import { COPY, LANG_COLOR, LINKS, REPOS, STACK, type Copy, type Lang } from './content';
+import { COPY, FEATURED_REPOS, LANG_COLOR, LINKS, REPOS, SEO_CLICKS, STACK, type Copy, type Lang } from './content';
 import { api } from './services/api';
 
 /* ------------------------------------------------------------------ icons */
@@ -66,65 +66,148 @@ function Clock({ label }: { label: string }) {
     return <span>{label} {now}</span>;
 }
 
+/* The Güven Yazılım mark: a halftone G, drawn from the vector file with the
+   page's accent as its colour, so it follows the theme. */
+function Mark({ size = 20 }: { size?: number }) {
+    return <span className="mark" style={{ width: size, height: size }} aria-hidden="true" />;
+}
+
+const whatsappUrl = (text: string) => `${LINKS.whatsapp}?text=${encodeURIComponent(text)}`;
+
 /* ------------------------------------------------------------------ sections */
 
 function Hero({ t }: { t: Copy }) {
     return (
         <header className="relative pt-16 sm:pt-24">
-            <Halftone className="pointer-events-none absolute -right-24 -top-6 h-[340px] w-[520px] opacity-90 max-sm:-right-40 max-sm:h-[260px] max-sm:w-[380px] max-sm:opacity-50" />
+            <Halftone className="pointer-events-none absolute -right-44 -top-6 h-[340px] w-[520px] opacity-90 max-sm:-right-40 max-sm:h-[260px] max-sm:w-[380px] max-sm:opacity-50" />
             <div className="relative">
                 <p className="label mb-6 flex items-center gap-2">
                     <span className="relative flex h-2 w-2">
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
                         <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
                     </span>
-                    {t.hero.open}
+                    {t.hero.status}
                 </p>
-                <h1 className="text-[44px] leading-[1.05] font-semibold tracking-[-0.035em] text-fg sm:text-6xl">Emirhan Güven</h1>
-                <p className="mt-3 text-lg text-muted">{t.hero.role}</p>
-                <p className="mt-10 max-w-[34ch] text-2xl leading-snug tracking-[-0.015em] text-fg sm:text-[28px]">{t.hero.lead}</p>
-                <p className="mt-5 max-w-[60ch] text-muted">{t.hero.body}</p>
+                <h1 className="max-w-[17ch] text-[36px] leading-[1.08] font-semibold tracking-[-0.035em] text-fg sm:max-w-[21ch] sm:text-[44px]">{t.hero.lead}</h1>
+                <p className="mt-7 max-w-[56ch] text-muted">{t.hero.body}</p>
                 <div className="mt-8 flex flex-wrap items-center gap-2">
-                    <a href={`mailto:${LINKS.email}`} className="btn btn-solid">{LINKS.email}</a>
-                    <a href={LINKS.cv} target="_blank" rel="noopener" className="btn">{t.hero.cv} <span className="text-faint">PDF</span></a>
-                    <ExtLink href={LINKS.github} className="btn">GitHub</ExtLink>
-                    <ExtLink href={LINKS.linkedin} className="btn">LinkedIn</ExtLink>
+                    <a href={whatsappUrl(t.hero.whatsappText)} target="_blank" rel="noopener noreferrer" className="btn btn-solid">{t.hero.whatsapp}</a>
+                    <a href="#contact" className="btn">{t.hero.project}</a>
                 </div>
             </div>
         </header>
     );
 }
 
-function Work({ t }: { t: Copy }) {
-    const p = t.work.pinlyx;
-    const c = t.work.combup;
+function Services({ t }: { t: Copy }) {
+    const s = t.services;
     return (
-        <Section id="work" label={t.work.label}>
+        <Section id="services" label={s.label}>
+            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+                {s.items.map((it, i) => (
+                    <article key={it.title} className="flex flex-col bg-bg p-5 sm:p-6">
+                        <span className="mono text-xs text-accent">0{i + 1}</span>
+                        <h3 className="mt-3 text-lg font-semibold tracking-[-0.02em] text-fg">{it.title}</h3>
+                        <p className="mt-1.5 text-[15px] text-muted">{it.lead}</p>
+                        <ul className="mt-4 space-y-2 text-[14px] leading-snug text-muted">
+                            {it.points.map((p) => (
+                                <li key={p} className="flex gap-2.5">
+                                    <span className="mt-[0.55em] h-px w-2.5 shrink-0 bg-accent" aria-hidden="true" />
+                                    <span>{p}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        <div className="mt-auto pt-6">
+                            {it.price ? (
+                                <p className="mono text-sm text-fg">
+                                    <span className="text-faint">{s.from}</span> {it.price}
+                                    {it.monthly && <span className="text-faint"> {s.perMonth}</span>}
+                                </p>
+                            ) : (
+                                <a href="#contact" className="link mono text-sm">{s.quote} →</a>
+                            )}
+                        </div>
+                    </article>
+                ))}
+            </div>
+            <p className="mt-4 text-sm text-faint">{s.note}</p>
+        </Section>
+    );
+}
+
+function SeoChart({ t, lang }: { t: Copy; lang: Lang }) {
+    const w = t.work.seo;
+    const max = Math.max(...SEO_CLICKS.map((d) => d.value));
+    const nf = new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : 'en-US');
+    const label = SEO_CLICKS.map((d, i) => `${w.months[i]} ${nf.format(d.value)}`).join(', ');
+    return (
+        <article>
+            <h3 className="text-xl font-semibold tracking-[-0.02em] text-fg sm:text-2xl">{w.title}</h3>
+            <p className="mt-3 max-w-[60ch] text-muted">{w.body}</p>
+            <div className="mt-7 rounded-xl border border-line px-5 py-5 sm:px-6">
+                <p className="mono mb-4 text-xs text-faint">{w.unit}</p>
+                <ul role="img" aria-label={`${w.unit}: ${label}`} className="space-y-3">
+                    {SEO_CLICKS.map((d, i) => (
+                        <li key={d.key} className="grid grid-cols-[2.25rem_1fr_3.75rem] items-center gap-3 sm:grid-cols-[2.75rem_1fr_4rem]">
+                            <span className="mono text-xs text-faint">{w.months[i]}</span>
+                            <span className="block h-2.5 rounded-[3px] bg-line">
+                                <span
+                                    className="block h-full rounded-[3px] bg-accent"
+                                    style={{ width: `${Math.max((d.value / max) * 100, 2)}%`, opacity: 0.45 + 0.55 * (i / (SEO_CLICKS.length - 1)) }}
+                                />
+                            </span>
+                            <span className="mono text-right text-sm text-fg">{nf.format(d.value)}</span>
+                        </li>
+                    ))}
+                </ul>
+                <p className="mono mt-5 text-[11px] text-faint">{w.source}</p>
+            </div>
+        </article>
+    );
+}
+
+function Proof({ t, lang }: { t: Copy; lang: Lang }) {
+    const w = t.work;
+    const p = w.pinlyx;
+    const c = w.combup;
+    const k = w.klakix;
+    return (
+        <Section id="work" label={w.label}>
+            <SeoChart t={t} lang={lang} />
+
+            <article className="mt-14">
+                <h3 className="text-xl font-semibold tracking-[-0.02em] text-fg sm:text-2xl">{w.ads.title}</h3>
+                <p className="mt-3 max-w-[60ch] text-muted">{w.ads.body}</p>
+            </article>
+
+            <h3 className="mt-20 text-xl font-semibold tracking-[-0.02em] text-fg sm:text-2xl">{w.productsLabel}</h3>
+            <p className="mt-2 text-muted">{w.productsBody}</p>
+
             {/* Pinlyx */}
-            <article>
+            <article className="mt-10">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h3 className="text-2xl font-semibold tracking-[-0.02em] text-fg">Pinlyx</h3>
+                    <h4 className="text-2xl font-semibold tracking-[-0.02em] text-fg">Pinlyx</h4>
                     <span className="mono text-xs text-faint">{p.meta}</span>
                 </div>
+                <p className="mono mt-1 text-xs text-accent">{p.proves}</p>
                 <p className="mt-3 text-muted">{p.desc}</p>
 
-                <a href={LINKS.pinlyx} target="_blank" rel="noopener noreferrer" className="shot group mt-7 block">
+                <a href={LINKS.pinlyx} target="_blank" rel="noopener noreferrer" className="shot group mt-6 block">
                     <img src="/media/work/pinlyx-inbox-light.webp" width={1600} height={1000} alt="Pinlyx inbox: conversations from every channel in one list" className="only-light" loading="lazy" />
                     <img src="/media/work/pinlyx-inbox-dark.webp" width={1600} height={1000} alt="Pinlyx inbox: conversations from every channel in one list" className="only-dark" loading="lazy" />
                 </a>
 
-                <dl className="mt-7 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
-                    {p.stats.map(([k, v]) => (
-                        <div key={k} className="bg-bg px-5 py-4">
-                            <dt className="text-lg font-semibold tracking-[-0.02em] text-fg">{k}</dt>
-                            <dd className="mt-0.5 text-sm text-muted">{v}</dd>
+                <dl className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
+                    {p.stats.map(([a, b]) => (
+                        <div key={a} className="bg-bg px-5 py-4">
+                            <dt className="text-lg font-semibold tracking-[-0.02em] text-fg">{a}</dt>
+                            <dd className="mt-0.5 text-sm text-muted">{b}</dd>
                         </div>
                     ))}
                 </dl>
 
-                <p className="mt-6 text-muted">{p.built}</p>
-
-                <div className="mt-6 divide-y divide-line rounded-xl border border-line">
+                <h5 className="label mt-8 mb-3">{p.notesTitle}</h5>
+                <div className="divide-y divide-line rounded-xl border border-line">
                     {p.notes.map((n, i) => (
                         <details key={n.title} className="note group">
                             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-fg">
@@ -139,18 +222,19 @@ function Work({ t }: { t: Copy }) {
                     ))}
                 </div>
 
-                <ExtLink href={LINKS.pinlyx} className="link mt-5 text-sm">{t.work.visit} pinlyx.com</ExtLink>
+                <ExtLink href={LINKS.pinlyx} className="link mt-5 text-sm">{w.visit} pinlyx.com</ExtLink>
             </article>
 
             {/* Combup */}
-            <article className="mt-20">
+            <article className="mt-16">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h3 className="text-2xl font-semibold tracking-[-0.02em] text-fg">Combup</h3>
+                    <h4 className="text-2xl font-semibold tracking-[-0.02em] text-fg">Combup</h4>
                     <span className="mono text-xs text-faint">{c.meta}</span>
                 </div>
+                <p className="mono mt-1 text-xs text-accent">{c.proves}</p>
                 <p className="mt-3 text-muted">{c.desc}</p>
 
-                <a href={LINKS.combup} target="_blank" rel="noopener noreferrer" className="phones mt-7 flex items-end justify-center gap-3 rounded-2xl border border-line px-4 pt-8 sm:gap-5">
+                <a href={LINKS.combup} target="_blank" rel="noopener noreferrer" className="phones mt-6 flex items-end justify-center gap-3 rounded-2xl border border-line px-4 pt-8 sm:gap-5">
                     {['f2-deneme', 'f1-sohbet', 'f3-urun'].map((f, i) => (
                         <img
                             key={f}
@@ -163,21 +247,91 @@ function Work({ t }: { t: Copy }) {
                         />
                     ))}
                 </a>
+                <ExtLink href={LINKS.combup} className="link mt-5 text-sm">{w.visit} combup.com</ExtLink>
+            </article>
 
-                <p className="mt-6 text-muted">{c.built}</p>
-                <ExtLink href={LINKS.combup} className="link mt-5 text-sm">{t.work.visit} combup.com</ExtLink>
+            {/* Klakix */}
+            <article className="mt-16">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h4 className="text-2xl font-semibold tracking-[-0.02em] text-fg">Klakix</h4>
+                    <span className="mono text-xs text-faint">{k.meta}</span>
+                </div>
+                <p className="mono mt-1 text-xs text-accent">{k.proves}</p>
+                <p className="mt-3 text-muted">{k.desc}</p>
+
+                <a href={LINKS.klakix} target="_blank" rel="noopener noreferrer" className="shot group mt-6 block">
+                    <img src="/media/work/klakix-site.webp" width={1154} height={884} alt={k.alt} loading="lazy" />
+                </a>
+                <ExtLink href={LINKS.klakix} className="link mt-5 text-sm">{w.visit} klakix.com</ExtLink>
             </article>
         </Section>
     );
 }
 
-function OpenSource({ t, lang }: { t: Copy; lang: Lang }) {
+function Process({ t }: { t: Copy }) {
     return (
-        <Section id="open-source" label={t.oss.label}>
+        <Section id="process" label={t.process.label}>
+            <ol className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+                {t.process.steps.map((s, i) => (
+                    <li key={s.title} className="bg-bg p-5 sm:p-6">
+                        <span className="mono text-xs text-accent">0{i + 1}</span>
+                        <h3 className="mt-3 font-semibold tracking-[-0.01em] text-fg">{s.title}</h3>
+                        <p className="mt-1.5 text-[15px] text-muted">{s.text}</p>
+                    </li>
+                ))}
+            </ol>
+        </Section>
+    );
+}
+
+function Faq({ t }: { t: Copy }) {
+    return (
+        <Section id="faq" label={t.faq.label}>
+            <div className="divide-y divide-line rounded-xl border border-line">
+                {t.faq.items.map((f) => (
+                    <details key={f.q} className="note group">
+                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-fg">
+                            <span className="font-medium">{f.q}</span>
+                            <span className="plus" aria-hidden="true" />
+                        </summary>
+                        <p className="px-5 pb-5 text-[15px] text-muted">{f.a}</p>
+                    </details>
+                ))}
+            </div>
+        </Section>
+    );
+}
+
+function About({ t, lang }: { t: Copy; lang: Lang }) {
+    const rows = [...t.exp.items, { ...t.exp.edu, text: '' }];
+    return (
+        <Section id="about" label={t.exp.label}>
+            <p className="text-fg">{t.exp.intro}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-3">
+                <p className="text-muted">{t.exp.open}</p>
+                <a href={LINKS.cv} target="_blank" rel="noopener" className="btn">{t.exp.cv} <span className="text-faint">PDF</span></a>
+            </div>
+
+            <ol className="mt-10 space-y-6">
+                {rows.map((e) => (
+                    <li key={e.role + e.years} className="grid gap-1 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
+                        <span className="mono pt-0.5 text-xs text-faint">{e.years}</span>
+                        <div>
+                            <p className="text-fg">
+                                <span className="font-medium">{e.role}</span>
+                                {e.org && <span className="text-muted"> · {e.org}</span>}
+                            </p>
+                            {e.text && <p className="mt-1 text-[15px] text-muted">{e.text}</p>}
+                        </div>
+                    </li>
+                ))}
+            </ol>
+
+            <h3 id="open-source" className="label mt-14 mb-4 scroll-mt-24">{t.oss.label}</h3>
             <ul className="-mx-3">
-                {REPOS.map((r) => (
+                {REPOS.slice(0, FEATURED_REPOS).map((r) => (
                     <li key={r.name}>
-                        <a href={r.href} target="_blank" rel="noopener noreferrer" className="row group grid grid-cols-[1fr_auto] items-start gap-x-6 rounded-lg px-3 py-3.5">
+                        <a href={r.href} target="_blank" rel="noopener noreferrer" className="row group grid grid-cols-[1fr_auto] items-start gap-x-6 rounded-lg px-3 py-3">
                             <div className="min-w-0">
                                 <div className="flex items-center gap-2 text-fg">
                                     <span className="mono truncate text-[14px] font-medium">{r.name}</span>
@@ -193,31 +347,9 @@ function OpenSource({ t, lang }: { t: Copy; lang: Lang }) {
                     </li>
                 ))}
             </ul>
-            <ExtLink href={LINKS.github} className="link mt-4 text-sm">{t.oss.more}</ExtLink>
-        </Section>
-    );
-}
+            <ExtLink href={LINKS.github} className="link mt-3 text-sm">{t.oss.more}</ExtLink>
 
-function Experience({ t, lang }: { t: Copy; lang: Lang }) {
-    const rows = [...t.exp.items, { ...t.exp.edu, text: '' }];
-    return (
-        <Section id="experience" label={t.exp.label}>
-            <ol className="space-y-7">
-                {rows.map((e) => (
-                    <li key={e.role + e.years} className="grid gap-1 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
-                        <span className="mono pt-0.5 text-xs text-faint">{e.years}</span>
-                        <div>
-                            <p className="text-fg">
-                                <span className="font-medium">{e.role}</span>
-                                {e.org && <span className="text-muted"> · {e.org}</span>}
-                            </p>
-                            {e.text && <p className="mt-1 text-[15px] text-muted">{e.text}</p>}
-                        </div>
-                    </li>
-                ))}
-            </ol>
-
-            <h3 className="label mt-16 mb-6">{t.exp.stack}</h3>
+            <h3 className="label mt-14 mb-5">{t.exp.stack}</h3>
             <dl className="space-y-3">
                 {STACK.map((s) => (
                     <div key={s.group.en} className="grid gap-1 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
@@ -277,8 +409,10 @@ function Contact({ t, theme }: { t: Copy; theme: 'light' | 'dark' }) {
             <h3 className="text-3xl font-semibold tracking-[-0.03em] text-fg sm:text-4xl">{t.contact.title}</h3>
             <p className="mt-4 max-w-[56ch] text-muted">{t.contact.body}</p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a href={`mailto:${LINKS.email}`} className="text-xl font-medium tracking-[-0.01em] text-fg underline decoration-line decoration-1 underline-offset-[6px] transition-colors hover:decoration-accent sm:text-2xl">{LINKS.email}</a>
+            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+                <a href={whatsappUrl(t.hero.whatsappText)} target="_blank" rel="noopener noreferrer" className="btn btn-solid">{t.contact.whatsapp}</a>
+                <span className="text-sm text-faint">{t.contact.or}</span>
+                <a href={`mailto:${LINKS.email}`} className="text-lg font-medium tracking-[-0.01em] text-fg underline decoration-line decoration-1 underline-offset-[6px] transition-colors hover:decoration-accent sm:text-xl">{LINKS.email}</a>
                 <button type="button" onClick={copy} className="btn !py-1 !text-xs">{copied ? t.contact.copied : t.contact.copy}</button>
             </div>
 
@@ -344,7 +478,8 @@ export default function App() {
         root.classList.toggle('dark', theme === 'dark');
         root.lang = lang;
         document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b0b0c' : '#fbfbfa');
-        document.title = 'Emirhan Güven · Full Stack Developer';
+        document.title = COPY[lang].meta.title;
+        document.querySelector('meta[name="description"]')?.setAttribute('content', COPY[lang].meta.description);
     }, [theme, lang]);
 
     /* sections fade in once as they enter, nothing more */
@@ -364,18 +499,19 @@ export default function App() {
         <div className="min-h-screen bg-bg text-muted antialiased">
             <nav ref={navRef} className="sticky top-0 z-20 border-b border-transparent bg-bg/80 backdrop-blur-md transition-colors">
                 <div className="mx-auto flex h-14 max-w-[720px] items-center justify-between px-6">
-                    <a href="#" className="mono flex items-center gap-2 text-[13px] text-fg">
-                        <span className="h-2 w-2 rounded-[2px] bg-accent" />
-                        eguven.dev
+                    <a href="#" className="flex items-center gap-2.5 text-[14px] font-medium text-fg">
+                        <Mark size={22} />
+                        Güven Yazılım
                     </a>
                     <div className="flex items-center gap-1 text-[13px]">
-                        <div className="hidden items-center sm:flex">
+                        <div className="hidden items-center md:flex">
+                            <a href="#services" className="navlink">{t.nav.services}</a>
                             <a href="#work" className="navlink">{t.nav.work}</a>
-                            <a href="#open-source" className="navlink">{t.nav.oss}</a>
-                            <a href="#experience" className="navlink">{t.nav.experience}</a>
+                            <a href="#process" className="navlink">{t.nav.process}</a>
+                            <a href="#about" className="navlink">{t.nav.about}</a>
                             <a href="#contact" className="navlink">{t.nav.contact}</a>
                         </div>
-                        <span className="mx-2 hidden h-4 w-px bg-line sm:block" />
+                        <span className="mx-2 hidden h-4 w-px bg-line md:block" />
                         <button type="button" onClick={() => setLang(lang === 'en' ? 'tr' : 'en')} className="navlink mono uppercase" aria-label="Language">
                             {lang === 'en' ? 'TR' : 'EN'}
                         </button>
@@ -388,9 +524,11 @@ export default function App() {
 
             <main className="mx-auto max-w-[720px] overflow-x-clip px-6 pb-24">
                 <Hero t={t} />
-                <Work t={t} />
-                <OpenSource t={t} lang={lang} />
-                <Experience t={t} lang={lang} />
+                <Services t={t} />
+                <Proof t={t} lang={lang} />
+                <Process t={t} />
+                <Faq t={t} />
+                <About t={t} lang={lang} />
                 <Contact t={t} theme={theme} />
             </main>
 

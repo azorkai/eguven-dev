@@ -119,9 +119,9 @@ const OG_IMAGE = `${SITE}/og-default.png`;
 
 const CARDS = {
     '/': {
-        title: 'Emirhan Güven · Full Stack Developer',
+        title: 'Güven Yazılım · AI agents, CRM automation and SEO',
         description:
-            'Full stack developer in Istanbul. C# / .NET and React since 2018. I build and run Pinlyx, an omnichannel AI CRM, and Combup, an AI stylist app live in 10 countries.',
+            'One-person studio in Istanbul. AI agents and MCP servers, CRM automation, SEO, Google and Meta ads, X growth and web software for small businesses. Fixed scope, fixed price.',
     },
 };
 
@@ -145,7 +145,7 @@ const sendShell = (req, res) => {
         `<meta property="og:image" content="${OG_IMAGE}" />`,
         `<meta property="og:image:width" content="1200" />`,
         `<meta property="og:image:height" content="630" />`,
-        `<meta property="og:image:alt" content="Emirhan Güven, Full Stack Developer, .NET and React" />`,
+        `<meta property="og:image:alt" content="Güven Yazılım: AI agents, CRM automation and SEO for small businesses" />`,
         `<meta name="twitter:card" content="summary_large_image" />`,
         `<meta name="twitter:creator" content="@e_guvenn" />`,
         `<meta name="twitter:title" content="${escapeAttr(card.title)}" />`,
