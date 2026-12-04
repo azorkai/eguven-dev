@@ -9,18 +9,26 @@
 import { COPY } from '../content';
 import { CV } from './cv';
 import { ALL_ROUTES, SITE, pathFor, sibling, urlFor, type Route } from './routes';
-import { SERVICE_LIST, SERVICES, formatPrice } from './services';
+import { SERVICE_LIST, SERVICES, formatPrice, startingPackage } from './services';
 import type { Lang, ServicePage } from './types';
 
-export const OG_IMAGE = `${SITE}/og-default.png`;
 const BRAND = 'Güven Yazılım';
 
-const SAME_AS = [
-    'https://github.com/azorkai',
+/* Every page has its own share image, made by scripts/og.mjs from ogCard()
+   below and served as a static file: /og/<name>.png, 1200 x 630. */
+export const ogName = (route: Route) => (pathFor(route) === '/' ? 'home' : pathFor(route).slice(1).split('/').join('-'));
+export const ogImage = (route: Route) => `${SITE}/og/${ogName(route)}.png`;
+export const OG_IMAGE = `${SITE}/og/home.png`;
+
+/* The person's own profiles, and the company's. Bing and Google both read
+   sameAs to tie the site to the same entity elsewhere. */
+const PERSON_SAME_AS = [
     'https://www.linkedin.com/in/eguvendev/',
+    'https://github.com/azorkai',
     'https://x.com/e_guvenn',
     'https://github.com/Pinlyx',
 ];
+const BUSINESS_SAME_AS = ['https://www.linkedin.com/company/guven-yazilim/'];
 
 const KNOWS_ABOUT = [
     'C#', '.NET', 'ASP.NET Core', 'Entity Framework Core', 'React', 'TypeScript', 'Next.js', 'React Native',
@@ -56,6 +64,7 @@ export type Head = {
     canonical: string;
     alternates: { en: string; tr: string } | null;
     ogType: 'website' | 'profile';
+    ogImage: string;
     ogAlt: string;
     noindex: boolean;
     jsonLd: object | null;
@@ -112,7 +121,7 @@ function baseGraph(lang: Lang) {
             address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
             alumniOf: { '@type': 'CollegeOrUniversity', name: t.university },
             knowsLanguage: langs,
-            sameAs: SAME_AS,
+            sameAs: PERSON_SAME_AS,
             knowsAbout: KNOWS_ABOUT,
         },
         {
@@ -142,7 +151,7 @@ function baseGraph(lang: Lang) {
                 url: 'https://wa.me/447464228402',
                 availableLanguage: langs,
             },
-            sameAs: SAME_AS,
+            sameAs: BUSINESS_SAME_AS,
             hasOfferCatalog: {
                 '@type': 'OfferCatalog',
                 name: COPY[lang].ui.index.h1,
@@ -312,9 +321,8 @@ export function buildHead(route: Route): Head {
             ? { en: urlFor(route.lang === 'en' ? route : other), tr: urlFor(route.lang === 'tr' ? route : other) }
             : null,
         ogType: route.kind === 'cv' ? 'profile' : 'website',
-        ogAlt: route.lang === 'tr'
-            ? 'Güven Yazılım: küçük işletmeler için yapay zekâ asistanı, CRM otomasyonu ve SEO'
-            : 'Güven Yazılım: AI agents, CRM automation and SEO for small businesses',
+        ogImage: real ? ogImage(route) : OG_IMAGE,
+        ogAlt: real ? `${ogCard(route).title} · ${BRAND}` : BRAND,
         noindex: !real,
         jsonLd: jsonLd(route),
     };
@@ -343,7 +351,8 @@ export function headTags(h: Head): string[] {
         `<meta property="og:url" content="${h.canonical}" />`,
         `<meta property="og:title" content="${esc(h.title)}" />`,
         `<meta property="og:description" content="${esc(h.description)}" />`,
-        `<meta property="og:image" content="${OG_IMAGE}" />`,
+        `<meta property="og:image" content="${h.ogImage}" />`,
+        `<meta property="og:image:type" content="image/png" />`,
         `<meta property="og:image:width" content="1200" />`,
         `<meta property="og:image:height" content="630" />`,
         `<meta property="og:image:alt" content="${esc(h.ogAlt)}" />`,
@@ -351,7 +360,9 @@ export function headTags(h: Head): string[] {
         `<meta name="twitter:creator" content="@e_guvenn" />`,
         `<meta name="twitter:title" content="${esc(h.title)}" />`,
         `<meta name="twitter:description" content="${esc(h.description)}" />`,
-        `<meta name="twitter:image" content="${OG_IMAGE}" />`,
+        `<meta name="twitter:image" content="${h.ogImage}" />`,
+        `<meta name="twitter:image:alt" content="${esc(h.ogAlt)}" />`,
+        `<meta name="twitter:site" content="@e_guvenn" />`,
     ];
     /* `<` is escaped so no string in the graph can close the script block. */
     if (h.jsonLd) tags.push(`<script type="application/ld+json">${JSON.stringify(h.jsonLd).replace(/</g, '\\u003c')}</script>`);
@@ -388,3 +399,42 @@ export function sitemapXml(lastmod: string): string {
 }
 
 export { pathFor };
+
+/* ------------------------------------------------------------------ share images */
+
+export type OgCard = { name: string; lang: Lang; eyebrow: string; title: string; big?: string; bigUnit?: string; note: string };
+
+const OG_TEXT = {
+    en: { from: 'starting price', quoted: 'Price on request', note: 'Fixed scope, fixed price', cvNote: 'C# / .NET and React since 2018', all: 'AI agents · CRM · SEO · Ads · Web' },
+    tr: { from: 'başlangıç fiyatı', quoted: 'Teklifle', note: 'Net kapsam, sabit fiyat', cvNote: "2018'den beri C# / .NET ve React", all: 'Yapay zekâ · CRM · SEO · Reklam · Web' },
+};
+
+export function ogCard(route: Route): OgCard {
+    const t = COPY[route.lang];
+    const o = OG_TEXT[route.lang];
+    const name = ogName(route);
+    switch (route.kind) {
+        case 'service': {
+            const p = SERVICES[route.id][route.lang];
+            const k = startingPackage(route.id, route.lang);
+            const big = k && k.price !== null ? formatPrice(k.price, k.currency) : undefined;
+            return {
+                name,
+                lang: route.lang,
+                eyebrow: p.name,
+                title: p.h1,
+                big,
+                bigUnit: big ? (k!.unit === 'month' ? t.ui.perMonth : o.from) : undefined,
+                note: big ? o.note : o.quoted,
+            };
+        }
+        case 'services':
+            return { name, lang: route.lang, eyebrow: t.services.label, title: t.ui.index.h1, note: o.all };
+        case 'cv':
+            return { name, lang: route.lang, eyebrow: CV[route.lang].role, title: 'Emirhan Güven', note: o.cvNote };
+        default:
+            return { name, lang: route.lang, eyebrow: 'Emirhan Güven', title: t.hero.lead, big: route.lang === 'tr' ? '12.434' : '12,434', bigUnit: route.lang === 'tr' ? 'aylık Google tıklaması' : 'Google clicks a month', note: o.note };
+    }
+}
+
+export const ogCards = (): OgCard[] => ALL_ROUTES.map(ogCard);

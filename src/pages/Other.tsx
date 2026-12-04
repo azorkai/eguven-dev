@@ -1,10 +1,9 @@
 import { FEATURED_REPOS, LANG_COLOR, LINKS, REPOS } from '../content';
 import { CV } from '../site/cv';
 import { pathFor } from '../site/routes';
-import { SERVICE_LIST, startingPackage } from '../site/services';
-import { Arrow, Bullets, Contact, ExtLink, Part, PriceText, Section, whatsappUrl, useCopy, useLang } from '../ui';
-import { Process } from './Home';
-import { Crumbs, DataTable } from './ServicePage';
+import { Arrow, ArrowUp, Chat, Contact, Eyebrow, ExtLink, GPat, Sec, SecHead, Ticks, whatsappUrl, useCopy, useLang } from '../ui';
+import { PriceBoard, Process, ServiceCards } from './Home';
+import { DataTable, PageHero, Part, Toc } from './ServicePage';
 
 /* ------------------------------------------------------------------ /services */
 
@@ -14,45 +13,33 @@ export function ServicesIndex() {
     const x = t.ui.index;
     return (
         <>
-            <Crumbs items={[[t.nav.home, pathFor({ kind: 'home', lang })], [x.h1, null]]} />
-            <header className="pt-8">
-                <h1 className="text-[34px] leading-[1.1] font-semibold tracking-[-0.035em] text-fg sm:text-[42px]">{x.h1}</h1>
-                <p className="mt-6 text-lg leading-relaxed text-fg">{x.answer}</p>
-                <p className="mt-4 text-muted">{x.intro}</p>
-                <div className="mt-8 flex flex-wrap gap-2">
-                    <a href={whatsappUrl(t.hero.whatsappText)} target="_blank" rel="noopener noreferrer" className="btn btn-solid">{t.ui.talk}</a>
-                    <a href="#contact" className="btn">{t.ui.form}</a>
+            <PageHero
+                crumbs={[[t.nav.home, pathFor({ kind: 'home', lang })], [x.h1, null]]}
+                eyebrow={t.services.label}
+                h1={x.h1}
+                answer={x.answer}
+            >
+                <p className="mt-5 max-w-[64ch]">{x.intro}</p>
+                <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <a href={whatsappUrl(t.hero.whatsappText)} target="_blank" rel="noopener noreferrer" className="btn btn-accent"><Chat />{t.ui.talk}</a>
+                    <a href="#contact" className="btn">{t.ui.form}<Arrow /></a>
                 </div>
-            </header>
+            </PageHero>
 
-            <div className="mt-14 space-y-px overflow-hidden rounded-xl border border-line bg-line">
-                {SERVICE_LIST.map((s, i) => {
-                    const p = s[lang];
-                    const href = pathFor({ kind: 'service', lang, id: s.id });
-                    const start = startingPackage(s.id, lang);
-                    return (
-                        <section key={s.id} className="group relative bg-bg p-5 transition-colors hover:bg-raise sm:p-6">
-                            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                                <h2 className="text-xl font-semibold tracking-[-0.02em] text-fg">
-                                    <span className="mono mr-3 text-xs text-accent">0{i + 1}</span>
-                                    <a href={href} className="after:absolute after:inset-0 after:content-['']">{p.name}</a>
-                                </h2>
-                                <span className="mono text-sm text-fg">
-                                    {start && <span className="text-faint">{t.services.from} </span>}
-                                    <PriceText pkg={start} />
-                                </span>
-                            </div>
-                            <p className="mt-2 text-[15px] text-muted">{p.answer}</p>
-                            <span className="mono mt-3 inline-block text-xs text-faint transition-colors group-hover:text-accent">{t.services.more} →</span>
-                        </section>
-                    );
-                })}
-            </div>
-            <p className="mt-4 text-sm text-faint">{t.services.note}</p>
+            <Sec id="list">
+                <ServiceCards headingLevel={2} long />
+            </Sec>
 
-            <Part title={t.process.label}>
+            <Sec id="prices" band>
+                <SecHead label={t.prices.label} title={t.prices.h2} lead={t.prices.lead} />
+                <PriceBoard />
+                <p className="mt-6 max-w-[70ch] text-[14px] text-faint">{t.services.note}</p>
+            </Sec>
+
+            <Sec id="process">
+                <SecHead label={t.process.label} title={t.process.h2} />
                 <Process />
-            </Part>
+            </Sec>
 
             <Contact />
         </>
@@ -65,100 +52,101 @@ export function CvPage() {
     const t = useCopy();
     const lang = useLang();
     const c = CV[lang];
+    const L = c.labels;
     return (
         <>
-            <Crumbs items={[[t.nav.home, pathFor({ kind: 'home', lang })], [t.nav.cv, null]]} />
-            <header className="pt-8">
-                <p className="label mb-4">{c.role}</p>
-                <h1 className="text-[34px] leading-[1.1] font-semibold tracking-[-0.035em] text-fg sm:text-[42px]">{c.h1}</h1>
-                <p className="mt-6 text-lg leading-relaxed text-fg">{c.answer}</p>
-                <p className="mt-4 text-muted">{c.open}</p>
-                <div className="mt-8 flex flex-wrap gap-2">
-                    <a href={LINKS.cv} target="_blank" rel="noopener" className="btn btn-solid">{c.pdf}</a>
+            <PageHero crumbs={[[t.nav.home, pathFor({ kind: 'home', lang })], [t.nav.cv, null]]} eyebrow={c.role} h1={c.h1} answer={c.answer}>
+                <p className="mt-5 max-w-[64ch]">{c.open}</p>
+                <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <a href={LINKS.cv} target="_blank" rel="noopener" className="btn btn-accent">{c.pdf}</a>
                     <a href={`mailto:${LINKS.email}`} className="btn">{LINKS.email}</a>
-                    <ExtLink href={LINKS.linkedin} className="btn">LinkedIn</ExtLink>
-                    <ExtLink href={LINKS.github} className="btn">GitHub</ExtLink>
                 </div>
-            </header>
+                <p className="mono mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[12.5px] tracking-[0.06em]">
+                    <ExtLink href={LINKS.linkedin} className="hover:text-fg">LinkedIn</ExtLink>
+                    <ExtLink href={LINKS.github} className="hover:text-fg">GitHub</ExtLink>
+                    <ExtLink href={LINKS.x} className="hover:text-fg">X</ExtLink>
+                </p>
+            </PageHero>
 
-            <Part title={c.labels.experience}>
-                <ol className="space-y-10">
-                    {c.experience.map((e) => (
-                        <li key={e.role + e.years} className="grid gap-1 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
-                            <span className="mono pt-1 text-xs text-faint">{e.years}</span>
-                            <div>
-                                <h3 className="font-semibold text-fg">{e.role}</h3>
-                                <p className="text-[15px] text-muted">
-                                    {e.href ? <a href={e.href} target="_blank" rel="noopener noreferrer" className="link">{e.org}</a> : e.org}
-                                </p>
-                                <Bullets items={e.points} className="mt-3" />
-                            </div>
-                        </li>
-                    ))}
-                </ol>
-            </Part>
+            <div className="wrap grid gap-12 py-16 sm:py-20 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-16">
+                <div>
+                    <Toc items={[['experience', L.experience], ['projects', L.projects], ['skills', L.skills], ['oss', L.oss], ['education', L.education], ['more', L.more]]} />
+                </div>
+                <div className="min-w-0">
+                    <Part id="experience" title={L.experience}>
+                        <ol className="relative max-w-[860px] border-l border-line">
+                            {c.experience.map((e, i) => (
+                                <li key={e.role + e.years} className="relative pb-12 pl-7 last:pb-0 sm:pl-10">
+                                    <span className={`absolute top-1.5 -left-[5px] h-[9px] w-[9px] ${i === 0 ? 'bg-accent' : 'bg-line'}`} aria-hidden="true" />
+                                    <p className="mono text-[12px] tracking-[0.08em] text-faint">{e.years}</p>
+                                    <h3 className="h-card mt-2">{e.role}</h3>
+                                    <p className="mt-1 text-[15px]">
+                                        {e.href ? <a href={e.href} target="_blank" rel="noopener noreferrer" className="link">{e.org}</a> : e.org}
+                                    </p>
+                                    <Ticks items={e.points} className="mt-4" />
+                                </li>
+                            ))}
+                        </ol>
+                    </Part>
 
-            <Part title={c.labels.projects}>
-                <ol className="space-y-8">
-                    {c.projects.map((p) => (
-                        <li key={p.name} className="grid gap-1 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
-                            <span className="mono pt-1 text-xs text-faint">{p.years}</span>
-                            <div>
-                                <h3 className="font-semibold text-fg"><a href={p.href} target="_blank" rel="noopener noreferrer" className="link">{p.name}</a></h3>
-                                <p className="mt-1 text-[15px] text-muted">{p.text}</p>
-                            </div>
-                        </li>
-                    ))}
-                </ol>
-            </Part>
-
-            <Part title={c.labels.skills}>
-                <DataTable head={[c.labels.skills, '']} rows={c.skills.map(([a, b]) => [a, b])} />
-            </Part>
-
-            <Part title={c.labels.oss}>
-                <ul className="-mx-3">
-                    {REPOS.map((r, i) => (
-                        <li key={r.name} className={i >= FEATURED_REPOS + 3 ? 'hidden' : ''}>
-                            <a href={r.href} target="_blank" rel="noopener noreferrer" className="row group grid grid-cols-[1fr_auto] items-start gap-x-6 rounded-lg px-3 py-3">
-                                <div className="min-w-0">
-                                    <div className="flex items-center gap-2 text-fg">
-                                        <span className="mono truncate text-[14px] font-medium">{r.name}</span>
-                                        <Arrow className="shrink-0 text-faint opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:text-accent" />
-                                    </div>
-                                    <p className="mt-1 text-[15px] text-muted">{r.desc[lang]}</p>
-                                </div>
-                                <span className="mono mt-0.5 flex items-center gap-1.5 text-xs text-faint">
-                                    <span className="h-2 w-2 rounded-full" style={{ background: LANG_COLOR[r.lang] }} />
-                                    {r.lang}
-                                </span>
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-                <ExtLink href={LINKS.github} className="link mt-3 text-sm">{t.oss.more}</ExtLink>
-            </Part>
-
-            <Part title={c.labels.education}>
-                <p className="text-fg"><span className="font-medium">{c.education.degree}</span> <span className="text-muted">· {c.education.school}</span></p>
-                <p className="mono mt-1 text-xs text-faint">{c.education.years}</p>
-            </Part>
-
-            <Part title={c.labels.more}>
-                <dl className="space-y-3">
-                    {c.more.map(([a, b]) => (
-                        <div key={a} className="grid gap-1 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
-                            <dt className="mono pt-1 text-xs text-faint">{a}</dt>
-                            <dd className="text-[15px] text-muted">{b}</dd>
+                    <Part id="projects" title={L.projects}>
+                        <div className="grid gap-4 md:grid-cols-2">
+                            {c.projects.map((p) => (
+                                <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" className="card card-hover group block p-6 sm:p-7">
+                                    <p className="mono text-[12px] tracking-[0.08em] text-faint">{p.years}</p>
+                                    <h3 className="h-card mt-2 flex items-center gap-2">{p.name}<ArrowUp className="text-faint transition-colors group-hover:text-accent" /></h3>
+                                    <p className="mt-3 text-[15px] leading-relaxed">{p.text}</p>
+                                </a>
+                            ))}
                         </div>
-                    ))}
-                </dl>
-            </Part>
+                    </Part>
 
-            <Part title={c.labels.services}>
-                <p className="text-muted">{c.servicesText}</p>
-                <a href={pathFor({ kind: 'services', lang })} className="link mono mt-3 inline-block text-sm">{t.services.all} →</a>
-            </Part>
+                    <Part id="skills" title={L.skills}>
+                        <DataTable head={[L.skills, '']} rows={c.skills.map(([a, b]) => [a, b])} />
+                    </Part>
+
+                    <Part id="oss" title={L.oss}>
+                        <ul className="grid-lines md:grid-cols-2">
+                            {REPOS.slice(0, FEATURED_REPOS + 3).map((r) => (
+                                <li key={r.name}>
+                                    <a href={r.href} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col p-6 transition-colors hover:bg-raise">
+                                        <span className="flex items-center justify-between gap-3">
+                                            <span className="mono truncate text-[14px] font-medium text-fg">{r.name}</span>
+                                            <span className="mono flex shrink-0 items-center gap-1.5 text-[12px] text-faint">
+                                                <span className="h-2 w-2 rounded-full" style={{ background: LANG_COLOR[r.lang] }} />
+                                                {r.lang}
+                                            </span>
+                                        </span>
+                                        <span className="mt-2 text-[14.5px] leading-relaxed">{r.desc[lang]}</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                        <ExtLink href={LINKS.github} className="more mt-6">{t.oss.more}</ExtLink>
+                    </Part>
+
+                    <Part id="education" title={L.education}>
+                        <p className="text-[18px] text-fg"><span className="font-semibold">{c.education.degree}</span> <span className="text-muted">· {c.education.school}</span></p>
+                        <p className="mono mt-2 text-[12px] tracking-[0.08em] text-faint">{c.education.years}</p>
+                    </Part>
+
+                    <Part id="more" title={L.more}>
+                        <dl className="max-w-[860px] border-t border-line">
+                            {c.more.map(([a, b]) => (
+                                <div key={a} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+                                    <dt className="label pt-1">{a}</dt>
+                                    <dd className="text-[15.5px]">{b}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </Part>
+
+                    <Part title={L.services}>
+                        <p className="max-w-[64ch]">{c.servicesText}</p>
+                        <a href={pathFor({ kind: 'services', lang })} className="more mt-6">{t.services.all}<Arrow /></a>
+                    </Part>
+                </div>
+            </div>
 
             <Contact />
         </>
@@ -171,13 +159,17 @@ export function NotFound() {
     const t = useCopy();
     const lang = useLang();
     return (
-        <Section id="notfound" label="404">
-            <h1 className="text-[34px] leading-[1.1] font-semibold tracking-[-0.035em] text-fg">{t.ui.notFound.title}</h1>
-            <p className="mt-4 text-muted">{t.ui.notFound.text}</p>
-            <div className="mt-8 flex flex-wrap gap-2">
-                <a href={pathFor({ kind: 'home', lang })} className="btn btn-solid">{t.ui.notFound.home}</a>
-                <a href={pathFor({ kind: 'services', lang })} className="btn">{t.services.all}</a>
+        <section className="relative overflow-clip">
+            <GPat size={640} arc at={{ right: -220, top: -120 }} className="opacity-90 max-sm:opacity-40" />
+            <div className="wrap relative py-28 sm:py-40">
+                <Eyebrow>404</Eyebrow>
+                <h1 className="h-page mt-6 max-w-[16ch]">{t.ui.notFound.title}</h1>
+                <p className="lead mt-6 max-w-[48ch]">{t.ui.notFound.text}</p>
+                <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                    <a href={pathFor({ kind: 'home', lang })} className="btn btn-accent">{t.ui.notFound.home}</a>
+                    <a href={pathFor({ kind: 'services', lang })} className="btn">{t.services.all}<Arrow /></a>
+                </div>
             </div>
-        </Section>
+        </section>
     );
 }

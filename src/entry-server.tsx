@@ -24,3 +24,4 @@ export function render(path: string) {
 
 export const PATHS = ALL_ROUTES.map(pathFor);
 export { sitemapXml, llmsTxt };
+export { ogCards } from './site/seo';

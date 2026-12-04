@@ -56,6 +56,13 @@ export function mountPages(app) {
     /* Hashed build assets never change under the same name. */
     app.use('/assets', express.static(path.join(DIST, 'assets'), { immutable: true, maxAge: '1y', index: false }));
 
+    /* Fonts, brand files, product shots and share images keep their names
+       between deploys but rarely change: cache them, revalidate after. */
+    for (const dir of ['fonts', 'brand', 'media']) {
+        app.use('/' + dir, express.static(path.join(DIST, dir), { maxAge: '30d', index: false }));
+    }
+    app.use('/og', express.static(path.join(DIST, 'og'), { maxAge: '1d', index: false }));
+
     /* Serve the built assets, but never index.html: every page goes through the
        renderer below. */
     app.use(express.static(DIST, { index: false }));

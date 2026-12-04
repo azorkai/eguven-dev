@@ -30,3 +30,6 @@ server/data/
 
 # Deploy oncesi yedek
 .backup-predeploy
+
+# Local screenshot runs
+.shots/

@@ -8,6 +8,7 @@ export const LINKS = {
     email: 'contact@eguven.dev',
     github: 'https://github.com/azorkai',
     linkedin: 'https://www.linkedin.com/in/eguvendev/',
+    linkedinCompany: 'https://www.linkedin.com/company/guven-yazilim/',
     x: 'https://x.com/e_guvenn',
     cv: '/emirhan-guven-cv.pdf',
     whatsapp: 'https://wa.me/447464228402',
@@ -118,9 +119,23 @@ const en = {
         description:
             'One-person studio in Istanbul: AI agents and MCP servers, WhatsApp AI chatbots, CRM automation, SEO, Google and Meta ads and MVPs for small businesses. Fixed prices.',
     },
-    nav: { services: 'Services', work: 'Proof', cv: 'CV', contact: 'Contact', home: 'Home', menu: 'Menu' },
+    nav: { services: 'Services', work: 'Work', proof: 'Proof', process: 'Process', prices: 'Prices', cv: 'CV', contact: 'Contact', home: 'Home', menu: 'Menu', theme: 'Switch theme', skip: 'Skip to content' },
     hero: {
         status: 'Taking on new projects',
+        eyebrow: 'Güven Yazılım · Istanbul',
+        leadParts: ['I build AI agents, CRM automation and ', 'SEO that grows traffic', ', for small businesses.'],
+        sub: 'A one-person studio run by Emirhan Güven. Clear scope, fixed price and working software at the end, built with the same tools I use every day on my own products.',
+        stats: [
+            ['12,434', 'Google clicks a month on my own sites, up from 932 in August'],
+            ['2.28', 'ROAS on about 131,000 TL of ad spend in one month'],
+            ['3', 'own products live: Pinlyx, Combup and Klakix'],
+        ],
+        person: {
+            eyebrow: 'Who you talk to',
+            name: 'Emirhan Güven',
+            text: 'Founder and the only developer. C# / .NET and React since 2018. The person you message is the person who builds it.',
+            cv: 'Read my CV',
+        },
         lead: 'I build AI agents, CRM automation and SEO that grows traffic, for small businesses.',
         body: 'Güven Yazılım is a one-person studio in Istanbul, run by Emirhan Güven. Clear scope, fixed price, working software at the end. I use the same tools every day on my own products: Pinlyx, Combup and Klakix.',
         whatsapp: 'Message on WhatsApp',
@@ -135,9 +150,42 @@ const en = {
         note: 'Prices are starting points for a defined scope. I confirm the scope and the total before any work starts.',
         all: 'All services and prices',
         more: 'Details and prices',
+        h2: 'What I build and run for small businesses',
+        lead: 'Eight services, each with a written scope and a fixed price. Pick the closest one; if your problem sits between two, describe it and I will tell you what it should cost.',
+    },
+    prices: {
+        label: 'Prices',
+        h2: 'Starting prices at a glance',
+        lead: 'The entry package of each service. The service page lists every package and what it includes.',
+    },
+    proof: {
+        label: 'Proof',
+        h2: 'Numbers from my own products, not promises',
+        lead: 'Everything I sell, I first ran on my own sites and apps. These are their real figures.',
+        stats: [
+            ['12,434', '', 'Google clicks in November 2026 (August: 932)'],
+            ['131k', 'TL', 'Google Ads budget managed in a single month'],
+            ['2.28', 'ROAS', 'return on ad spend in September, own product'],
+        ],
+    },
+    about: {
+        label: 'Who you work with',
+        role: 'Founder, Güven Yazılım · Full stack developer',
+        facts: [
+            ['2018', 'building with C# / .NET and React'],
+            ['10+', 'freelance clients before Güven Yazılım'],
+            ['3', 'own products in production'],
+        ],
+    },
+    cta: {
+        label: 'Start a project',
+        h2: 'Tell me what you need. You get a scope and a fixed price.',
+        body: 'A few sentences on WhatsApp are enough. I reply the same day, in Turkish or English.',
     },
     work: {
-        label: 'Proof',
+        label: 'Selected work',
+        h2: 'Products I designed, built and still run',
+        lead: 'Each one is proof of a service I sell: CRM and automation, an AI assistant, AI video.',
         seo: {
             title: 'SEO: 932 to 12,434 Google clicks a month in three months',
             body: 'The organic Google traffic of my own portfolio of sites, not client work. I did the technical SEO, the keyword research from real search volume, the content and the indexing myself, with my own tooling. This is the method I sell.',
@@ -191,6 +239,7 @@ const en = {
     },
     process: {
         label: 'How we work',
+        h2: 'From first message to handover in four steps',
         steps: [
             { title: 'You describe the problem', text: 'On WhatsApp or through the form. A few sentences are enough. If it is not something I can do well, I say so.' },
             { title: 'I send a scope and a fixed price', text: 'What gets built, what you receive and by when, in writing, before anything starts.' },
@@ -200,6 +249,7 @@ const en = {
     },
     faq: {
         label: 'Questions',
+        h2: 'Before we start',
         items: [
             {
                 q: 'How much does it cost?',
@@ -263,6 +313,10 @@ const en = {
         talk: 'Message on WhatsApp',
         form: 'Use the form',
         seePricing: 'See prices',
+        toc: { title: 'On this page', fit: 'Who it is for', included: 'What you get', pricing: 'Packages and prices', process: 'How it works', proof: 'Proof', faq: 'Questions' },
+        start: 'Starting price',
+        monthly: 'Monthly',
+        allPackages: 'All packages',
         index: {
             title: 'Services and prices: AI agents, CRM, SEO, ads, web',
             description:
@@ -275,7 +329,15 @@ const en = {
         },
         notFound: { title: 'Page not found', text: 'This address does not exist. The services and prices are one click away.', home: 'Go to the home page' },
     },
-    footer: { local: 'Istanbul', rights: 'Güven Yazılım · Emirhan Güven' },
+    footer: {
+        local: 'Istanbul',
+        rights: 'Güven Yazılım · Emirhan Güven',
+        about: 'Güven Yazılım is the sole proprietorship of Emirhan Güven in Istanbul: AI agents, CRM automation, SEO, ads and web software for small businesses, in Turkish and English.',
+        site: 'Site',
+        elsewhere: 'Elsewhere',
+        company: 'LinkedIn (company)',
+        personal: 'LinkedIn (Emirhan)',
+    },
 };
 
 const tr: typeof en = {
@@ -284,9 +346,23 @@ const tr: typeof en = {
         description:
             'İstanbul’da tek kişilik stüdyo: küçük işletmelere yapay zekâ asistanı, MCP sunucusu, CRM kurulumu, SEO, Google ve Meta reklam yönetimi ve web yazılım. Sabit fiyat.',
     },
-    nav: { services: 'Hizmetler', work: 'Kanıt', cv: 'CV', contact: 'İletişim', home: 'Ana sayfa', menu: 'Menü' },
+    nav: { services: 'Hizmetler', work: 'İşler', proof: 'Kanıt', process: 'Süreç', prices: 'Fiyatlar', cv: 'CV', contact: 'İletişim', home: 'Ana sayfa', menu: 'Menü', theme: 'Temayı değiştir', skip: 'İçeriğe geç' },
     hero: {
         status: 'Yeni projelere açığım',
+        eyebrow: 'Güven Yazılım · İstanbul',
+        leadParts: ['Küçük işletmeler için yapay zekâ asistanları, CRM otomasyonu ve ', 'trafik getiren SEO', ' kuruyorum.'],
+        sub: "Emirhan Güven'in yürüttüğü tek kişilik stüdyo. Net kapsam, sabit fiyat ve sonunda çalışan bir sistem; her gün kendi ürünlerimde kullandığım araçlarla.",
+        stats: [
+            ['12.434', "kendi sitelerimde aylık Google tıklaması; Ağustos'ta 932'ydi"],
+            ['2,28', 'tek ayda yaklaşık 131 bin TL reklam harcamasında ROAS'],
+            ['3', 'yayında kendi ürünüm: Pinlyx, Combup ve Klakix'],
+        ],
+        person: {
+            eyebrow: 'Kiminle konuşursun',
+            name: 'Emirhan Güven',
+            text: "Kurucu ve tek geliştirici. 2018'den beri C# / .NET ve React. Mesaj attığın kişi, işi yapan kişi.",
+            cv: "CV'mi oku",
+        },
         lead: 'Küçük işletmeler için yapay zekâ asistanları, CRM otomasyonu ve trafik getiren SEO kuruyorum.',
         body: "Güven Yazılım, İstanbul'da Emirhan Güven'in yürüttüğü tek kişilik bir stüdyo. Net kapsam, sabit fiyat, sonunda çalışan bir sistem. Her gün kendi ürünlerimde kullandığım araçlarla çalışıyorum: Pinlyx, Combup ve Klakix.",
         whatsapp: "WhatsApp'tan yaz",
@@ -301,9 +377,42 @@ const tr: typeof en = {
         note: 'Fiyatlar tanımlı bir kapsamın başlangıç noktasıdır. İş başlamadan önce kapsamı ve toplam tutarı netleştiririm.',
         all: 'Tüm hizmetler ve fiyatlar',
         more: 'Ayrıntılar ve fiyatlar',
+        h2: 'Küçük işletmeler için kurduğum ve yönettiğim işler',
+        lead: 'Sekiz hizmet, her biri yazılı kapsam ve sabit fiyatla. Sana en yakın olanı seç; sorunun ikisinin arasındaysa anlat, ne tutacağını söyleyeyim.',
+    },
+    prices: {
+        label: 'Fiyatlar',
+        h2: 'Başlangıç fiyatlarına kısa bakış',
+        lead: 'Her hizmetin giriş paketi. Hizmet sayfasında bütün paketler ve neyin dahil olduğu yazıyor.',
+    },
+    proof: {
+        label: 'Kanıt',
+        h2: 'Vaat değil, kendi ürünlerimden rakamlar',
+        lead: 'Sattığım her şeyi önce kendi sitelerimde ve uygulamalarımda çalıştırdım. Bunlar onların gerçek rakamları.',
+        stats: [
+            ['12.434', '', 'Kasım 2026 Google tıklaması (Ağustos: 932)'],
+            ['131 bin', 'TL', 'tek ayda yönetilen Google Ads bütçesi'],
+            ['2,28', 'ROAS', 'Eylül ayı reklam getirisi, kendi ürünüm'],
+        ],
+    },
+    about: {
+        label: 'Kiminle çalışırsın',
+        role: 'Kurucu, Güven Yazılım · Full stack geliştirici',
+        facts: [
+            ['2018', 'yılından beri C# / .NET ve React'],
+            ['10+', "Güven Yazılım'dan önce serbest müşteri"],
+            ['3', 'yayında kendi ürünüm'],
+        ],
+    },
+    cta: {
+        label: 'Projeye başla',
+        h2: 'Neye ihtiyacın olduğunu anlat, kapsam ve sabit fiyat gelsin.',
+        body: "WhatsApp'tan birkaç cümle yeter. Aynı gün, Türkçe ya da İngilizce dönerim.",
     },
     work: {
-        label: 'Kanıt',
+        label: 'Seçili işler',
+        h2: 'Tasarlayıp geliştirdiğim ve hâlâ işlettiğim ürünler',
+        lead: 'Her biri sattığım bir hizmetin kanıtı: CRM ve otomasyon, yapay zekâ asistanı, yapay zekâ video.',
         seo: {
             title: 'SEO: üç ayda aylık 932’den 12.434 Google tıklamasına',
             body: 'Kendi site portföyümün organik Google trafiği, müşteri işi değil. Teknik SEO’yu, gerçek arama hacmine dayalı anahtar kelime araştırmasını, içeriği ve dizine aldırmayı kendi araçlarımla kendim yaptım. Sattığım yöntem bu.',
@@ -357,6 +466,7 @@ const tr: typeof en = {
     },
     process: {
         label: 'Nasıl çalışıyoruz',
+        h2: 'İlk mesajdan teslime dört adım',
         steps: [
             { title: 'Sen sorunu anlatırsın', text: "WhatsApp'tan ya da formdan. Birkaç cümle yeter. İyi yapamayacağım bir iş ise bunu söylerim." },
             { title: 'Ben kapsam ve sabit fiyat gönderirim', text: 'Ne yapılacak, sen ne alacaksın, ne zamana kadar; iş başlamadan, yazılı olarak.' },
@@ -366,6 +476,7 @@ const tr: typeof en = {
     },
     faq: {
         label: 'Sorular',
+        h2: 'Başlamadan önce',
         items: [
             {
                 q: 'Ne kadar tutar?',
@@ -429,6 +540,10 @@ const tr: typeof en = {
         talk: "WhatsApp'tan yaz",
         form: 'Formu doldur',
         seePricing: 'Fiyatları gör',
+        toc: { title: 'Bu sayfada', fit: 'Kimler için', included: 'Neler dahil', pricing: 'Paketler ve fiyatlar', process: 'Nasıl işler', proof: 'Kanıt', faq: 'Sorular' },
+        start: 'Başlangıç fiyatı',
+        monthly: 'Aylık',
+        allPackages: 'Bütün paketler',
         index: {
             title: 'Hizmetler ve fiyatlar: yapay zekâ, CRM, SEO, reklam',
             description:
@@ -441,7 +556,15 @@ const tr: typeof en = {
         },
         notFound: { title: 'Sayfa bulunamadı', text: 'Bu adres yok. Hizmetler ve fiyatlar bir tık uzakta.', home: 'Ana sayfaya dön' },
     },
-    footer: { local: 'İstanbul', rights: 'Güven Yazılım · Emirhan Güven' },
+    footer: {
+        local: 'İstanbul',
+        rights: 'Güven Yazılım · Emirhan Güven',
+        about: "Güven Yazılım, Emirhan Güven'in İstanbul'daki şahıs şirketi: küçük işletmeler için yapay zekâ ajanları, CRM otomasyonu, SEO, reklam ve web yazılım; Türkçe ve İngilizce.",
+        site: 'Site',
+        elsewhere: 'Bağlantılar',
+        company: 'LinkedIn (şirket)',
+        personal: 'LinkedIn (Emirhan)',
+    },
 };
 
 export const COPY = { en, tr };

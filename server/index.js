@@ -1,6 +1,7 @@
 
 import express from 'express';
 import cors from 'cors';
+import compression from 'compression';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -38,6 +39,9 @@ app.use((req, res, next) => {
     });
     next();
 });
+/* Traefik passes responses through as they are, so the app compresses its own
+   HTML, CSS, JS and SVG. Images and fonts are already compressed and skipped. */
+app.use(compression());
 app.use(express.json({ limit: '64kb' }));
 
 /* Arama motorlarına açık: sayfalara X-Robots-Tag yok. Yalnızca API'ye ve bilerek
