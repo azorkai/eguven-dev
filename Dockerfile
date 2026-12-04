@@ -17,6 +17,7 @@ ENV PORT=8080
 COPY package*.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build /app/dist ./dist
+COPY --from=build /app/dist-server ./dist-server
 COPY server ./server
 # NeDB dosyasi volume'a baglanir; bos dizin sadece mount noktasi.
 RUN mkdir -p server/data

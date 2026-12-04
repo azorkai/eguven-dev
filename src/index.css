@@ -96,6 +96,8 @@ body {
 .link { color: var(--fg); }
 .link:hover { color: var(--accent); }
 
+/* In the components layer, so utilities such as max-md:hidden can still hide a link. */
+@layer components {
 .navlink {
     display: inline-flex;
     align-items: center;
@@ -106,6 +108,8 @@ body {
     transition: color 160ms, background-color 160ms;
 }
 .navlink:hover { color: var(--fg); background: var(--raise); }
+@media (max-width: 420px) { .navlink { padding: 0 0.45rem; } }
+}
 
 nav.scrolled { border-bottom-color: var(--line); }
 
@@ -220,4 +224,37 @@ nav.scrolled { border-bottom-color: var(--line); }
     background-color: var(--accent);
     -webkit-mask: url('/guven-isaret.svg') center / contain no-repeat;
     mask: url('/guven-isaret.svg') center / contain no-repeat;
+}
+
+/* ---- tables (pricing, comparisons) ---- */
+
+.dtable th, .dtable td,
+.ptable th, .ptable td {
+    padding: 0.85rem 1rem;
+    vertical-align: top;
+    border-top: 1px solid var(--line);
+}
+.dtable thead th, .ptable thead th {
+    border-top: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--faint);
+    background: var(--raise);
+}
+.dtable tbody th { color: var(--fg); font-weight: 500; }
+.dtable td { color: var(--muted); }
+.dtable th:first-child { min-width: 9rem; }
+.ptable tbody th { width: 30%; font-weight: 400; }
+.ptable tbody td { color: var(--muted); }
+
+/* Pricing rows stack into cards on narrow screens instead of scrolling sideways. */
+@media (max-width: 639px) {
+    .ptable thead { display: none; }
+    .ptable table, .ptable tbody, .ptable tr, .ptable th, .ptable td { display: block; width: auto; }
+    .ptable tr { border-top: 1px solid var(--line); padding: 0.4rem 0; }
+    .ptable tr:first-child { border-top: 0; }
+    .ptable th, .ptable td { border-top: 0; padding: 0.35rem 1rem; }
 }

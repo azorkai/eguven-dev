@@ -112,21 +112,13 @@ export const SEO_CLICKS: { key: string; value: number }[] = [
     { key: '2026-11', value: 12434 },
 ];
 
-export type Service = {
-    title: string;
-    lead: string;
-    points: [string, string, string];
-    /* null price = no fixed package, the card links to the contact form */
-    price: string | null;
-};
-
 const en = {
     meta: {
         title: 'Güven Yazılım · AI agents, CRM automation and SEO',
         description:
-            'Güven Yazılım is a one-person studio in Istanbul. AI agents and MCP servers, CRM automation, SEO, Google and Meta ads, X growth and web software for small businesses. Fixed scope, fixed price.',
+            'One-person studio in Istanbul: AI agents and MCP servers, WhatsApp AI chatbots, CRM automation, SEO, Google and Meta ads and MVPs for small businesses. Fixed prices.',
     },
-    nav: { services: 'Services', work: 'Proof', process: 'Process', about: 'Background', contact: 'Contact' },
+    nav: { services: 'Services', work: 'Proof', cv: 'CV', contact: 'Contact', home: 'Home', menu: 'Menu' },
     hero: {
         status: 'Taking on new projects',
         lead: 'I build AI agents, CRM automation and SEO that grows traffic, for small businesses.',
@@ -141,69 +133,8 @@ const en = {
         perMonth: '/ month',
         quote: 'Get a quote',
         note: 'Prices are starting points for a defined scope. I confirm the scope and the total before any work starts.',
-        items: [
-            {
-                title: 'AI assistants and MCP',
-                lead: 'An assistant that does a job, not a chatbot demo.',
-                points: [
-                    'Answers from your documents or website, on web chat or Telegram',
-                    'Connects to your CRM, email and Google Sheets',
-                    'Custom MCP server, so Claude or Cursor can run your product',
-                ],
-                price: '$150',
-            },
-            {
-                title: 'CRM and sales automation',
-                lead: 'A CRM that follows up for you, so leads stop getting lost.',
-                points: [
-                    'Setup, pipeline and import of your contacts',
-                    'Follow-ups by email, WhatsApp and Telegram, with lead scoring',
-                    'Site forms, payments and ads connected, with reports',
-                ],
-                price: '$120',
-            },
-            {
-                title: 'SEO',
-                lead: 'Traffic from Google, measured against real search volume.',
-                points: [
-                    'Technical audit and a prioritized fix list from Search Console data',
-                    'Keyword research, then articles written for people',
-                    'Indexing, internal linking and outreach to relevant sites',
-                ],
-                price: '$100',
-            },
-            {
-                title: 'Google Ads and Meta ads',
-                lead: 'Campaigns managed against the number that matters: return on spend.',
-                points: [
-                    'Account structure, creatives and conversion tracking',
-                    'Budget, bids and audiences tuned against ROAS',
-                    'A weekly report in plain numbers',
-                ],
-                price: null,
-            },
-            {
-                title: 'Social media and X growth',
-                lead: 'Organic only: no bots, no bought followers, no engagement pods.',
-                points: [
-                    'Profile review, content plan and daily posting',
-                    'Daily engagement and community building',
-                    'Short AI-made videos for Reels, TikTok and Shorts',
-                ],
-                price: '$100',
-                monthly: true,
-            },
-            {
-                title: 'Web software and MVP',
-                lead: 'Web apps, dashboards, APIs and the first version of a SaaS.',
-                points: [
-                    'C# / .NET, React and Next.js, PostgreSQL, mobile with React Native',
-                    'Deployed on your server or mine, with CI and backups',
-                    'Source code and a handover walkthrough are yours',
-                ],
-                price: null,
-            },
-        ] as (Service & { monthly?: boolean })[],
+        all: 'All services and prices',
+        more: 'Details and prices',
     },
     work: {
         label: 'Proof',
@@ -295,17 +226,10 @@ const en = {
     oss: { label: 'Open source', more: 'All repositories' },
     exp: {
         label: 'Background',
-        intro: 'Full stack developer. C# / .NET and React since 2018.',
+        intro: 'Full stack developer. C# / .NET and React since 2018. Before Güven Yazılım I spent six years as a freelance developer building custom CRM and automation tools for 10+ clients.',
         open: 'I am also open to full-time full stack and backend roles.',
         cv: 'Résumé',
-        items: [
-            { years: '2025 – now', role: 'Founder', org: 'Güven Yazılım', text: 'Pinlyx, Combup and Klakix, plus the services above.' },
-            { years: '2018 – 2024', role: 'Freelance Full Stack Developer', org: '', text: 'Custom CRM and automation tools, API integrations and databases for 10+ clients, from requirements to deployment.' },
-            { years: '2021 – 2022', role: 'Web Development Intern', org: 'Elmas İnşaat', text: 'Corporate website, SEO and front end load times.' },
-            { years: '2021', role: 'Game Development Instructor', org: 'Kozmos Yazılım Anadolu Lisesi', text: 'Taught C# and OOP to high school students.' },
-        ],
-        edu: { years: '2025', role: 'Associate Degree, Computer Programming', org: 'Istanbul Aydın University' },
-        stack: 'Stack',
+        cvPage: 'Experience, skills and open source',
     },
     contact: {
         label: 'Contact',
@@ -324,6 +248,33 @@ const en = {
         error: 'Something went wrong. Please email me directly.',
         verify: 'Complete the check above to send.',
     },
+    ui: {
+        breadcrumb: 'Breadcrumb',
+        fits: 'A good fit if',
+        notFit: 'Probably not a fit if',
+        package: 'Package',
+        price: 'Price',
+        delivery: 'Delivery',
+        included: 'What you get',
+        quoted: 'Quoted',
+        once: 'one-off',
+        perMonth: '/ month',
+        related: 'Related services',
+        talk: 'Message on WhatsApp',
+        form: 'Use the form',
+        seePricing: 'See prices',
+        index: {
+            title: 'Services and prices: AI agents, CRM, SEO, ads, web',
+            description:
+                'Güven Yazılım services with published starting prices: AI agents and MCP servers, WhatsApp AI chatbots, CRM automation, SEO, Google and Meta ads, X growth, MVPs.',
+            h1: 'Services and prices',
+            answer:
+                'Güven Yazılım offers eight services for small businesses, each with a written scope and a fixed price: AI agents and MCP servers, AI chatbots for WhatsApp and websites, CRM setup and sales automation, SEO, Google Ads and Meta ads management, social media and X growth, and web software and MVPs.',
+            intro: 'Every service is done by me, Emirhan Güven, with the same tools I use to run my own products. Pick the closest one; if your problem sits between two of them, describe it and I will tell you what it should cost.',
+            table: { service: 'Service', from: 'Starting price', link: 'Page' },
+        },
+        notFound: { title: 'Page not found', text: 'This address does not exist. The services and prices are one click away.', home: 'Go to the home page' },
+    },
     footer: { local: 'Istanbul', rights: 'Güven Yazılım · Emirhan Güven' },
 };
 
@@ -331,9 +282,9 @@ const tr: typeof en = {
     meta: {
         title: 'Güven Yazılım · Yapay zekâ asistanı, CRM otomasyonu ve SEO',
         description:
-            'Güven Yazılım, İstanbul’da tek kişilik bir stüdyo. Küçük işletmeler için yapay zekâ asistanı ve MCP sunucusu, CRM otomasyonu, SEO, Google ve Meta reklam yönetimi, X büyütme ve web yazılım. Net kapsam, sabit fiyat.',
+            'İstanbul’da tek kişilik stüdyo: küçük işletmelere yapay zekâ asistanı, MCP sunucusu, CRM kurulumu, SEO, Google ve Meta reklam yönetimi ve web yazılım. Sabit fiyat.',
     },
-    nav: { services: 'Hizmetler', work: 'Kanıt', process: 'Süreç', about: 'Geçmiş', contact: 'İletişim' },
+    nav: { services: 'Hizmetler', work: 'Kanıt', cv: 'CV', contact: 'İletişim', home: 'Ana sayfa', menu: 'Menü' },
     hero: {
         status: 'Yeni projelere açığım',
         lead: 'Küçük işletmeler için yapay zekâ asistanları, CRM otomasyonu ve trafik getiren SEO kuruyorum.',
@@ -348,69 +299,8 @@ const tr: typeof en = {
         perMonth: '/ ay',
         quote: 'Teklif al',
         note: 'Fiyatlar tanımlı bir kapsamın başlangıç noktasıdır. İş başlamadan önce kapsamı ve toplam tutarı netleştiririm.',
-        items: [
-            {
-                title: 'Yapay zekâ asistanı ve MCP',
-                lead: 'Sohbet botu gösterisi değil, gerçekten iş gören bir asistan.',
-                points: [
-                    'Belgelerinden ya da sitenden cevap verir; web sohbeti veya Telegram üzerinden',
-                    'CRM, e-posta ve Google E-Tablolar ile bağlanır',
-                    'Özel MCP sunucusu: Claude ya da Cursor ürününü yönetebilir',
-                ],
-                price: '1.500 TL',
-            },
-            {
-                title: 'CRM ve satış otomasyonu',
-                lead: 'Takibi kendisi yapan bir CRM; müşteri adayları kaybolmaz.',
-                points: [
-                    'Kurulum, satış hattı ve müşteri aktarımı',
-                    'E-posta, WhatsApp ve Telegram ile takip mesajları, aday puanlama',
-                    'Site formu, ödeme ve reklam entegrasyonu, raporlar',
-                ],
-                price: '1.500 TL',
-            },
-            {
-                title: 'SEO',
-                lead: 'Gerçek arama hacmine göre ölçülen Google trafiği.',
-                points: [
-                    "Search Console verisinden teknik denetim ve öncelikli düzeltme listesi",
-                    'Anahtar kelime araştırması, sonra insanlar için yazılmış makaleler',
-                    'Dizine aldırma, iç linkleme ve ilgili sitelere tanıtım',
-                ],
-                price: '2.000 TL',
-            },
-            {
-                title: 'Google Ads ve Meta reklam yönetimi',
-                lead: 'Kampanyalar önemli rakama göre yönetilir: harcamanın getirisi.',
-                points: [
-                    'Hesap yapısı, reklam görselleri ve dönüşüm takibi',
-                    'Bütçe, teklif ve kitleler ROAS’a göre ayarlanır',
-                    'Sade rakamlarla haftalık rapor',
-                ],
-                price: null,
-            },
-            {
-                title: 'Sosyal medya ve X büyütme',
-                lead: 'Yalnızca organik: bot yok, satın alınmış takipçi yok, etkileşim grubu yok.',
-                points: [
-                    'Profil analizi, içerik planı ve düzenli paylaşım',
-                    'Günlük etkileşim ve topluluk yönetimi',
-                    'Reels, TikTok ve Shorts için kısa yapay zekâ videoları',
-                ],
-                price: '1.500 TL',
-                monthly: true,
-            },
-            {
-                title: 'Web yazılım ve MVP',
-                lead: 'Web uygulaması, panel, API ve bir SaaS’ın ilk sürümü.',
-                points: [
-                    'C# / .NET, React ve Next.js, PostgreSQL; mobil için React Native',
-                    'Senin ya da benim sunucumda yayın, CI ve yedekleme',
-                    'Kaynak kodu ve devir anlatımı sana ait',
-                ],
-                price: null,
-            },
-        ] as (Service & { monthly?: boolean })[],
+        all: 'Tüm hizmetler ve fiyatlar',
+        more: 'Ayrıntılar ve fiyatlar',
     },
     work: {
         label: 'Kanıt',
@@ -502,17 +392,10 @@ const tr: typeof en = {
     oss: { label: 'Açık kaynak', more: 'Tüm depolar' },
     exp: {
         label: 'Geçmiş',
-        intro: "Full stack geliştirici. 2018'den beri C# / .NET ve React.",
+        intro: "Full stack geliştirici. 2018'den beri C# / .NET ve React. Güven Yazılım'dan önce altı yıl serbest geliştirici olarak 10'dan fazla müşteriye özel CRM ve otomasyon araçları yaptım.",
         open: 'Tam zamanlı full stack ve backend rollerine de açığım.',
         cv: 'Özgeçmiş',
-        items: [
-            { years: '2025 – şimdi', role: 'Kurucu', org: 'Güven Yazılım', text: 'Pinlyx, Combup ve Klakix, ayrıca yukarıdaki hizmetler.' },
-            { years: '2018 – 2024', role: 'Serbest Full Stack Developer', org: '', text: '10+ müşteri için özel CRM ve otomasyon araçları, API entegrasyonları ve veritabanları; ihtiyaç toplantısından canlıya.' },
-            { years: '2021 – 2022', role: 'Web Geliştirme Stajyeri', org: 'Elmas İnşaat', text: 'Kurumsal site, SEO ve ön yüz yükleme süreleri.' },
-            { years: '2021', role: 'Oyun Geliştirme Eğitmeni', org: 'Kozmos Yazılım Anadolu Lisesi', text: 'Lise öğrencilerine C# ve nesne yönelimli programlama.' },
-        ],
-        edu: { years: '2025', role: 'Önlisans, Bilgisayar Programcılığı', org: 'İstanbul Aydın Üniversitesi' },
-        stack: 'Teknolojiler',
+        cvPage: 'Deneyim, beceriler ve açık kaynak',
     },
     contact: {
         label: 'İletişim',
@@ -530,6 +413,33 @@ const tr: typeof en = {
         sent: 'Teşekkürler, en kısa sürede dönüş yapacağım.',
         error: 'Bir sorun çıktı. Lütfen doğrudan e-posta gönder.',
         verify: 'Göndermek için yukarıdaki doğrulamayı tamamla.',
+    },
+    ui: {
+        breadcrumb: 'Konum',
+        fits: 'Sana uygunsa',
+        notFit: 'Muhtemelen uygun değilse',
+        package: 'Paket',
+        price: 'Fiyat',
+        delivery: 'Süre',
+        included: 'Neler dahil',
+        quoted: 'Teklifle',
+        once: 'tek sefer',
+        perMonth: '/ ay',
+        related: 'İlgili hizmetler',
+        talk: "WhatsApp'tan yaz",
+        form: 'Formu doldur',
+        seePricing: 'Fiyatları gör',
+        index: {
+            title: 'Hizmetler ve fiyatlar: yapay zekâ, CRM, SEO, reklam',
+            description:
+                'Güven Yazılım hizmetleri ve başlangıç fiyatları: yapay zekâ ajanı ve MCP sunucusu, WhatsApp yapay zekâ asistanı, CRM kurulumu, SEO, Google ve Meta reklam, sosyal medya.',
+            h1: 'Hizmetler ve fiyatlar',
+            answer:
+                'Güven Yazılım küçük işletmelere sekiz hizmet sunuyor, her biri yazılı kapsam ve sabit fiyatla: yapay zekâ ajanı ve MCP sunucusu, WhatsApp ve web yapay zekâ asistanı, CRM kurulumu ve satış otomasyonu, SEO, Google Ads ve Meta reklam yönetimi, sosyal medya ve X büyütme, web yazılım ve SaaS MVP.',
+            intro: "Her işi ben, Emirhan Güven, kendi ürünlerimi işletirken kullandığım araçlarla yapıyorum. Sana en yakın hizmeti seç; sorunun ikisinin arasındaysa anlat, ne tutacağını söyleyeyim. Birden fazla hizmeti birlikte isteyen işletmeler için aylık büyüme paketi de var: SEO, içerik, sosyal medya ve CRM takibi birlikte, ayda 15.000 ile 30.000 TL arası, en az 3 ay.",
+            table: { service: 'Hizmet', from: 'Başlangıç fiyatı', link: 'Sayfa' },
+        },
+        notFound: { title: 'Sayfa bulunamadı', text: 'Bu adres yok. Hizmetler ve fiyatlar bir tık uzakta.', home: 'Ana sayfaya dön' },
     },
     footer: { local: 'İstanbul', rights: 'Güven Yazılım · Emirhan Güven' },
 };
