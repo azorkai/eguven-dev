@@ -216,6 +216,15 @@ function serviceNode(route: Extract<Route, { kind: 'service' }>, p: ServicePage)
             ? {
                 price: k.price,
                 priceCurrency: k.currency,
+                ...(k.from
+                    ? {
+                        priceSpecification: {
+                            '@type': 'PriceSpecification',
+                            minPrice: k.price,
+                            priceCurrency: k.currency,
+                        },
+                    }
+                    : {}),
                 ...(k.unit === 'month'
                     ? {
                         priceSpecification: {

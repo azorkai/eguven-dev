@@ -9,10 +9,10 @@ export default {
         serviceType: 'SaaS MVP and custom web application development',
         title: 'SaaS MVP and custom web application development',
         description:
-            'Custom web app, admin panel, API and SaaS MVP development, plus React Native mobile. One full stack developer, fixed price quoted in writing, source code yours.',
+            'Custom web app, admin panel, API and SaaS MVP development, plus React Native mobile. MVP from $900, SaaS product from $2,000, ongoing development $500 a month. One full stack developer, fixed scope in writing, source code yours.',
         h1: 'SaaS MVP development and custom web applications',
         answer:
-            'SaaS MVP development and custom web application development for founders and small businesses: web apps, admin panels, APIs and React Native mobile, built by one full stack developer who runs his own SaaS. Fixed price, quoted in writing after a scoping call.',
+            'SaaS MVP development and custom web application development for founders and small businesses: web apps, admin panels, APIs and React Native mobile, built by one full stack developer who runs his own SaaS. MVP from $900, SaaS product from $2,000, ongoing development $500 a month. The scope is written down after a scoping call and the price does not move.',
         intro: [
             'A first version fails in two ways: it takes so long that the money or the interest runs out, or it ships with so many features that nobody can tell what the product is for. Most of the work in MVP development is deciding what to leave out, then building the rest properly enough to charge for.',
             'I build web apps, admin panels, APIs and the first version of a SaaS, with React Native when you need mobile. The person you describe the idea to is the person who writes the code, deploys it and hands it over. I have built several products this way and still run them: Pinlyx, Combup, Klakix and Handles API.',
@@ -89,34 +89,36 @@ export default {
         },
         pricing: {
             h2: 'Pricing for MVP and custom software',
-            intro: 'Software projects differ too much for a price list. Every package is a fixed price, written after the scoping call.',
+            intro: 'Prices are in US dollars. The two build packages are starting prices: the scope, written after a scoping call, decides where in the range your project lands, and the price is fixed in writing before any work starts.',
             packages: [
                 {
                     name: 'MVP / first version',
-                    price: null,
+                    price: 900,
+                    from: true,
                     currency: 'USD',
                     unit: 'once',
                     summary: 'The first working version of a web app or SaaS, scoped down to one main flow.',
                     items: ['Scoping and a written feature list', 'Web app, sign-in, payments and admin panel as needed', 'Deployment, CI, backups, source code and handover video'],
                 },
                 {
-                    name: 'Feature or integration for an existing product',
-                    price: null,
+                    name: 'SaaS product',
+                    price: 2000,
+                    from: true,
                     currency: 'USD',
                     unit: 'once',
-                    summary: 'A defined feature, API or integration added to a product you already have.',
-                    items: ['Review of the existing code', 'The feature built and tested', 'Delivered with notes on what changed'],
+                    summary: 'A launchable multi-user SaaS: accounts, subscription billing, an admin panel and an API.',
+                    items: ['Scoping and a written feature list', 'Accounts and roles, subscription payments, admin panel and API as the scope needs', 'Deployment, CI, error tracking, backups, source code and handover video'],
                 },
                 {
-                    name: 'Monthly maintenance and development',
-                    price: null,
+                    name: 'Ongoing development',
+                    price: 500,
                     currency: 'USD',
                     unit: 'month',
                     summary: 'Ongoing fixes, updates and new features after launch.',
                     items: ['Bug fixes and dependency updates', 'Monitoring and backup checks', 'A set amount of new development per month'],
                 },
             ],
-            note: 'No package has a list price, because the price depends on the scope. You receive a fixed price in writing before any work starts. Hosting and third-party fees, such as payment provider or AI API costs, are paid by you directly.',
+            note: 'MVP and SaaS prices start at the figure shown; the written scope sets the final fixed price before any work starts. A single feature or integration for a product you already have is scoped the same way, as a fixed price or as part of ongoing development. Hosting and third-party fees, such as payment provider or AI API costs, are paid by you directly.',
         },
         proof: {
             h2: 'Software I have built and run myself',
@@ -141,8 +143,8 @@ export default {
             {
                 h2: 'How much does an MVP cost, and how long does it take?',
                 paragraphs: [
-                    'It depends on scope, and a number quoted before the scope exists is a guess. The factors that move price and time the most are listed below.',
-                    'I do not publish a price for MVP work. After a scoping call I send a fixed price and a delivery estimate in writing, and anything outside the written scope is quoted separately.',
+                    'It depends on scope, and a final number before the scope exists is a guess. The starting prices are $900 for an MVP and $2,000 for a SaaS product; the factors that move price and time the most are listed below.',
+                    'An MVP starts at $900 and a SaaS product at $2,000. After a scoping call I send the fixed price and a delivery estimate in writing, and anything outside the written scope is priced separately.',
                 ],
                 list: [
                     'How many separate flows the product has, and how complex the main one is.',
@@ -188,7 +190,7 @@ export default {
             items: [
                 {
                     q: 'How much does MVP development cost?',
-                    a: 'It depends on how many flows the product has, whether it takes payments, how many integrations it needs and whether it includes mobile. After a scoping call I send a fixed price in writing, and I do not quote a number before the scope is clear.',
+                    a: 'An MVP starts at $900 and a SaaS product at $2,000; ongoing development is $500 a month. Where your project lands depends on how many flows the product has, whether it takes payments, how many integrations it needs and whether it includes mobile. After a scoping call I send the fixed price in writing before any work starts.',
                 },
                 {
                     q: 'How long does it take to build an MVP?',

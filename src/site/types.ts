@@ -14,6 +14,8 @@ export type Package = {
     price: number | null;
     currency: 'USD' | 'TRY';
     unit: 'once' | 'month';
+    /* true = "from" price: the written scope decides the final fixed price. */
+    from?: boolean;
     /* "5 days", "5 gün", "30 days". Optional. */
     delivery?: string;
     /* One line: what this package is. */

@@ -203,7 +203,7 @@ const en = {
         items: [
             {
                 q: 'How much does it cost?',
-                a: 'Packages start at $150 for an AI assistant, $120 for CRM setup, $100 for an SEO audit and $100 a month for X growth. Google and Meta ads management and web software are quoted after a short conversation. Whatever the service, you get one fixed price for a written scope.',
+                a: 'Packages start at $150 for an AI assistant, $120 for CRM setup, $100 for an SEO audit, $120 setup plus $250 a month for Google Ads management ($300 a month for Meta ads), $900 for a web MVP and $100 a month for X growth. Whatever the service, you get one fixed price for a written scope.',
             },
             {
                 q: 'Who does the work?',

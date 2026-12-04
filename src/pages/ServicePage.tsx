@@ -74,7 +74,7 @@ function Pricing({ id }: { id: ServiceId }) {
                                     <span className="block font-semibold text-fg">{k.name}</span>
                                     {k.delivery && <span className="mono mt-1 block text-xs font-normal text-faint">{t.ui.delivery}: {k.delivery}</span>}
                                 </th>
-                                <td className="mono whitespace-nowrap text-fg"><PriceText pkg={k} /></td>
+                                <td className="mono whitespace-nowrap text-fg"><PriceText pkg={k} showFrom /></td>
                                 <td>
                                     <p className="text-[15px] text-fg">{k.summary}</p>
                                     {k.items.length > 0 && <Bullets items={k.items} className="mt-2 !text-[14px]" />}

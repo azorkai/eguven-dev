@@ -87,11 +87,12 @@ export function ExtLink({ href, children, className = '' }: { href: string; chil
     );
 }
 
-export function PriceText({ pkg }: { pkg: Package | null }) {
+export function PriceText({ pkg, showFrom = false }: { pkg: Package | null; showFrom?: boolean }) {
     const t = useCopy();
     if (!pkg || pkg.price === null) return <span>{t.ui.quoted}</span>;
     return (
         <span>
+            {showFrom && pkg.from && <span className="text-faint">{t.services.from} </span>}
             {formatPrice(pkg.price, pkg.currency)}
             <span className="text-faint"> {pkg.unit === 'month' ? t.ui.perMonth : t.ui.once}</span>
         </span>

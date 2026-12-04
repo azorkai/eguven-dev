@@ -90,11 +90,11 @@ export default {
         pricing: {
             h2: 'Meta ads management pricing',
             intro:
-                'I give a written fixed fee after a short look at your account and your market. The management fee is a flat monthly amount, never a percentage of what you spend on ads, and the ad budget is always on top of it.',
+                'Three levels, priced in US dollars: setup, monthly management and growth. The management fee is a flat monthly amount, never a percentage of what you spend on ads, and the ad budget is always on top of it.',
             packages: [
                 {
                     name: 'Setup',
-                    price: null,
+                    price: 120,
                     currency: 'USD',
                     unit: 'once',
                     summary: 'A one-time build of the accounts, the tracking and the first campaigns.',
@@ -108,7 +108,7 @@ export default {
                 },
                 {
                     name: 'Monthly management',
-                    price: null,
+                    price: 300,
                     currency: 'USD',
                     unit: 'month',
                     summary: 'Weekly care of live campaigns, with a report you can read in two minutes.',
@@ -122,7 +122,7 @@ export default {
                 },
                 {
                     name: 'Growth',
-                    price: null,
+                    price: 600,
                     currency: 'USD',
                     unit: 'month',
                     summary: 'Several campaigns and remarketing for accounts that have outgrown a single campaign.',
@@ -136,7 +136,7 @@ export default {
                 },
             ],
             note:
-                'Fees are quoted in writing after a short look at your account and market, and the scope is fixed before work starts. Ad budget is not included: you pay it straight to Meta, from an ad account you own, with your own payment method. I never take a percentage of your ad spend.',
+                'Ad budget is not included: you pay it straight to Meta, from an ad account you own, with your own payment method. I never take a percentage of your ad spend. The scope is written down and agreed before work starts.',
         },
         proof: {
             h2: 'Evidence from my own ad spend',
@@ -198,7 +198,7 @@ export default {
             items: [
                 {
                     q: 'How much does Meta ads management cost?',
-                    a: 'I quote a fixed fee in writing after a short look at your account and market, in three levels: setup, monthly management and growth. The management fee is a flat monthly amount and not a percentage of your ad spend. The ad budget is separate.',
+                    a: 'There are three levels: setup is $120 once, monthly management is $300 a month and growth is $600 a month. The management fee is a flat monthly amount and not a percentage of your ad spend. The ad budget is separate and goes straight to Meta.',
                 },
                 {
                     q: 'Is the ad budget included?',
